@@ -1,0 +1,54 @@
+<div class="hiring-pipeline card h-100">
+  <div class="hiring-pipeline__body card-body">
+    <div class="hiring-pipeline__header d-flex justify-content-between">
+      <h2>Hiring pipeline</h2>
+
+      <button
+        class="hiring-pipeline__filter btn btn-outline-secondary btn-sm d-flex align-items-center gap-2"
+        type="button"
+      >
+        <span>All jobs</span>
+        <svg [lucideIcon]="chevronDownIcon" aria-hidden="true"></svg>
+      </button>
+    </div>
+
+    <p class="text-secondary small mb-4">Candidate count by current stage</p>
+
+    <div class="hiring-pipeline__stages d-flex flex-column gap-3">
+      @for(stage of stages(); track stage.name){
+      <div class="hiring-pipeline__stage d-flex align-items-center gap-3">
+        <span class="hiring-pipeline__stage-name small">
+          {{ stage.name }}
+        </span>
+
+        <div
+          class="hiring-pipeline__progress progress flex-grow-1"
+          role="progressbar"
+          [attr.aria-label]="stage.name"
+          aria-valuemin="0"
+          [attr.aria-valuenow]="stage.count"
+          [attr.aria-valuemax]="maxCount()"
+        >
+          <div
+            class="hiring-pipeline__progress-bar progress-bar"
+            [style.width.%]="getProgressWidth(stage.count)"
+          ></div>
+        </div>
+
+        <span class="hiring-pipeline__stage-count small text-end">
+          {{stage.count}}
+        </span>
+      </div>
+      }
+    </div>
+
+    <div class="hiring-pipeline__summary d-flex align-items-center gap-2 mt-3">
+      <span class="hiring-pipeline__summary-dot"></span>
+
+      <p class="hiring-pipeline__summary-text small text-secondary mb-0">
+        {{ totalCandidates() }} candidates across {{ openJobsCount() }} open
+        jobs
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<header class="header">
+  <div class="header__heading">
+    <button
+      class="header__menu-toggle"
+      type="button"
+      aria-controls="primary-sidebar"
+      [attr.aria-expanded]="isMenuOpen()"
+      [attr.aria-label]="isMenuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+      (click)="menuToggle.emit()"
+    >
+      <svg [lucideIcon]="menuIcon" aria-hidden="true"></svg>
+    </button>
+
+    <breadcrumb></breadcrumb>
+  </div>
+
+  <div class="header__actions">
+    <div class="header__search">
+      <svg [lucideIcon]="searchIcon" aria-label="true"></svg>
+      <input
+        class="header__search-input"
+        type="search"
+        placeholder="Search..."
+        aria-label="Search"
+      />
+    </div>
+
+    <button
+      class="header__notification"
+      type="button"
+      aria-label="Notifications"
+    >
+      <svg [lucideIcon]="bellIcon" aria-hidden="true"></svg>
+    </button>
+
+    <button class="header__profile" type="button" aria-label="User profile">
+      <span class="header__avatar">JD</span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.stat-card {
+  border-radius: var(--radius-md);
+
+  &__icon-wrapper {
+    width: 36px;
+    height: 36px;
+    background-color: var(--color-primary);
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+    color: var(--color-surface);
+
+    stroke-width: 1.5;
+  }
+}

@@ -1,0 +1,49 @@
+<div class="recent-applicants card">
+  <div
+    class="recent-applicants__header card-body d-flex justify-content-between align-items-center"
+  >
+    <h2 class="h5 fw-semibold mb-0">Recent Applicants</h2>
+
+    <button class="recent-applicants__view-all btn btn-sm" type="button">
+      View all applicants
+    </button>
+  </div>
+
+  <div class="recent-applicants__table-wrapper table-responsive">
+    <table class="recent-applicants__table table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Candidate</th>
+          <th>Applied for</th>
+          <th>Stage</th>
+          <th>Applied</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for(applicant of applicants(); track applicant.id){
+        <tr>
+          <td>{{applicant.name}}</td>
+
+          <td>{{applicant.appliedFor}}</td>
+
+          <td>
+            <span
+              class="badge rounded-pill"
+              [class.text-bg-secondary]="applicant.stage === 'Applied'"
+              [class.text-bg-info]="applicant.stage === 'Screening'"
+              [class.text-bg-primary]="applicant.stage === 'Interview'"
+              [class.text-bg-warning]="applicant.stage === 'Offer'"
+              [class.text-bg-success]="applicant.stage === 'Hired'"
+            >
+              {{ applicant.stage }}
+            </span>
+          </td>
+
+          <td>{{applicant.appliedAt | date: "MMM d, y"}}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

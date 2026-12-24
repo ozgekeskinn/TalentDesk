@@ -1,0 +1,43 @@
+.recent-applicants {
+  background-color: var(--color-surface);
+
+  &__header {
+    padding: var(--space-4) var(--space-6);
+  }
+
+  &__view-all {
+    color: var(--color-primary);
+    font-weight: var(--font-medium);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary);
+      text-decoration: underline;
+    }
+  }
+
+  &__table {
+    th,
+    td {
+      padding: 14px 24px;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      font-weight: var(--font-medium);
+    }
+
+    td {
+      color: var(--color-text-primary);
+      font-size: 14px;
+    }
+
+    .badge {
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: var(--font-medium);
+    }
+  }
+}

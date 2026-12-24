@@ -1,0 +1,13 @@
+.dashboard {
+  &__create-job-btn {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: var(--radius-md);
+
+    &:hover {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      opacity: 0.9;
+    }
+  }
+}

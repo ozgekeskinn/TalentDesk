@@ -1,0 +1,34 @@
+<div
+  class="stat-card p-3 card h-100 d-flex flex-column justify-content-between"
+>
+  <div
+    class="stat-card__heading w-100 d-flex justify-content-between align-items-center gap-3"
+  >
+    <h3 class="stat-card__title mb-0 fs-6 fw-medium text-secondary">
+      {{stat().title}}
+    </h3>
+    <div
+      class="stat-card__icon-wrapper d-flex align-items-center justify-content-center rounded-circle"
+    >
+      <svg
+        class="stat-card__icon"
+        [lucideIcon]="stat().icon"
+        aria-hidden="true"
+      ></svg>
+    </div>
+  </div>
+
+  <div class="stat-card__content mb-1 d-flex flex-column">
+    <p class="fs-2 fw-bold">{{stat().value}}</p>
+
+    <p
+      class="small fw-semibold mb-0"
+      [class.text-success]="stat().change > 0"
+      [class.text-danger]="stat().change < 0"
+      [class.text-secondary]="stat().change === 0"
+    >
+      {{ stat().change > 0 ? "+" : "" }}{{ stat().change }}{{ stat().changeType
+      === "percentage" ? "%" : "" }} {{ stat().changePeriod }}
+    </p>
+  </div>
+</div>

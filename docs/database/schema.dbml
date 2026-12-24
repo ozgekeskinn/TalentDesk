@@ -1,0 +1,171 @@
+Enum employment_type {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+}
+
+Enum work_model {
+  ONSITE
+  HYBRID
+  REMOTE
+}
+
+Enum experience_level {
+  INTERN
+  JUNIOR
+  MID_LEVEL
+  SENIOR
+  LEAD
+}
+
+Enum membership_role {
+  ADMIN
+  RECRUITER
+  VIEWER
+}
+
+Enum job_status {
+  DRAFT
+  OPEN
+  CLOSED
+}
+
+Enum application_stage {
+  APPLIED
+  SCREENING
+  INTERVIEW
+  OFFER
+  HIRED
+  REJECTED
+}
+
+Enum interview_type {
+  HR
+  TECHNICAL
+  MANAGER
+}
+
+Enum interview_status {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+Table organizations {
+  id uuid [pk]
+  name varchar(150) [not null]
+  created_at timestamp [not null, default: `now()`]
+}
+
+Table users {
+  id uuid [pk]
+  name varchar(150) [not null]
+  email varchar(150) [unique, not null]
+  password_hash varchar(255) [not null]
+  created_at timestamp  [not null, default: `now()`]
+}
+
+Table memberships {
+  id uuid [pk]
+  user_id uuid [ref: > users.id, not null]
+  organization_id uuid [ref: > organizations.id, not null]
+  role membership_role [not null]
+  Indexes {
+    (user_id, organization_id) [unique]
+  }
+}
+
+Table jobs {
+  id uuid [pk]
+  organization_id uuid [ref: > organizations.id, not null]
+  title varchar(150)
+  description text
+  department varchar(100)
+  status job_status [not null, default: 'DRAFT']
+
+  location varchar(150)
+  employment_type employment_type
+  work_model work_model
+  experience_level experience_level
+  required_skills text[]
+
+  indexes {
+    (organization_id, id) [unique]
+  }
+
+  checks {
+    `status <> 'OPEN' OR (
+      NULLIF(BTRIM(title), '') IS NOT NULL
+      AND NULLIF(BTRIM(description), '') IS NOT NULL
+      AND NULLIF(BTRIM(location), '') IS NOT NULL
+      AND employment_type IS NOT NULL
+      AND work_model IS NOT NULL
+      AND experience_level IS NOT NULL
+      AND required_skills IS NOT NULL
+      AND CARDINALITY(required_skills) > 0
+    )` [name: 'chk_open_job_required_fields']
+  }
+}
+
+Table candidates {
+  id uuid [pk]
+  organization_id uuid [ref: > organizations.id, not null]
+  name varchar(150) [not null]
+  email varchar(255) [not null]
+  phone varchar(20)
+  resume_path text
+  Indexes {
+    (organization_id, id) [unique]
+    (organization_id, email) [unique]
+  }
+}
+
+Table applications {
+  id uuid [pk]
+  job_id uuid [not null]
+  candidate_id uuid [not null]
+  organization_id uuid [not null, ref: > organizations.id]
+  stage application_stage [not null, default: 'APPLIED']
+  created_at timestamp [not null, default: `now()`]
+
+  indexes {
+    (candidate_id, job_id) [unique]
+  }
+}
+
+Ref: applications.(organization_id, candidate_id) > candidates.(organization_id, id)
+Ref: applications.(organization_id, job_id) > jobs.(organization_id, id)
+
+Table interviews {
+  id uuid [pk]
+  application_id uuid [ref: > applications.id, not null]
+  scheduled_at timestamp [not null]
+  type interview_type [not null]
+  status interview_status [not null, default: 'SCHEDULED']
+}
+
+Table notes {
+  id uuid [pk]
+  application_id uuid [ref: > applications.id, not null]
+  user_id uuid [ref: > users.id, not null]
+  content text [not null]
+  created_at timestamp [not null, default: `now()`]
+}
+
+Table stage_history {
+  id uuid [pk]
+  application_id uuid [ref: > applications.id, not null]
+  changed_by uuid [ref: > users.id, not null]
+  old_stage application_stage
+  new_stage application_stage [not null]
+  created_at timestamp [not null, default: `now()`]
+}
+
+Table ai_results {
+  id uuid [pk]
+  application_id uuid [ref: > applications.id, not null]
+  result_type varchar(50) [not null]
+  result text [not null]
+  created_at timestamp [not null, default: `now()`]
+}

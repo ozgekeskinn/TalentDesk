@@ -1,0 +1,85 @@
+<div class="talentdesk-ai card h-100">
+  <div class="talentdesk-ai__body card-body d-flex flex-column gap-3">
+    <div
+      class="talentdesk-ai__header d-flex justify-content-between align-items-center"
+    >
+      <div class="talentdesk-ai__brand d-flex align-items-center gap-2">
+        <svg
+          class="talentdesk-ai__icon"
+          [lucideIcon]="sparklesIcon"
+          aria-hidden="true"
+        ></svg>
+
+        <h2 class="talentdesk-ai__title h5 fw-semibold mb-0">TalentDesk AI</h2>
+      </div>
+
+      <span class="talentdesk-ai__badge badge">Review aid</span>
+    </div>
+
+    <div class="talentdesk-ai__content">
+      <h3 class="talentdesk-ai__count fs-4 fw-bold mb-2">
+        {{ summary().totalToReview }} candidates to review
+      </h3>
+
+      <p class="talentdesk-ai__description small text-secondary mb-0">
+        Based on the requirements for each role, these applications may be worth
+        a closer look.
+      </p>
+    </div>
+
+    <div class="talentdesk-ai__details rounded-3 p-3">
+      <div
+        class="talentdesk-ai__detail d-flex justify-content-between align-items-center gap-2"
+      >
+        <div class="d-flex align-items-center gap-2">
+          <svg
+            class="talentdesk-ai__detail-icon"
+            [lucideIcon]="checkIcon"
+            aria-hidden="true"
+          ></svg>
+
+          <span class="small">Meet listed requirements</span>
+        </div>
+
+        <span class="fw-semibold"> {{ summary().matchedRequirements }} </span>
+      </div>
+
+      <hr class="my-3" />
+
+      <div
+        class="talentdesk-ai__detail d-flex justify-content-between align-items-center gap-2"
+      >
+        <div class="d-flex align-items-center gap-2">
+          <svg
+            class="talentdesk-ai__detail-icon"
+            [lucideIcon]="clockIcon"
+            aria-hidden="true"
+          ></svg>
+
+          <span class="small">Have incomplete applications</span>
+        </div>
+
+        <span class="fw-semibold">
+          {{ summary().incompleteApplications }}
+        </span>
+      </div>
+    </div>
+
+    <div
+      class="talentdesk-ai__footer d-flex justify-content-between align-items-center flex-wrap gap-2 mt-auto"
+    >
+      <button
+        class="talentdesk-ai__review-btn btn btn-link d-flex align-items-center gap-2 p-0"
+        type="button"
+      >
+        <span>Review candidates</span>
+
+        <svg [lucideIcon]="arrowRightIcon" aria-hidden="true"></svg>
+      </button>
+
+      <span class="talentdesk-ai__disclaimer small text-secondary">
+        You make the final call.
+      </span>
+    </div>
+  </div>
+</div>

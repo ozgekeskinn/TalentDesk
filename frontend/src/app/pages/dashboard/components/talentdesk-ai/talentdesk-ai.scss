@@ -1,0 +1,36 @@
+.talentdesk-ai {
+  background-color: var(--color-sidebar);
+  &__icon {
+    color: var(--color-primary);
+    width: 20px;
+    height: 20px;
+  }
+
+  &__title {
+    font-size: 15px;
+    font-weight: var(--font-semibold);
+  }
+
+  &__badge {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    font-size: 12px;
+  }
+
+  &__details {
+    background-color: var(--color-surface);
+  }
+
+  &__detail-icon {
+    color: var(--color-primary);
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.5;
+    flex-shrink: 0;
+  }
+
+  &__review-btn {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+}

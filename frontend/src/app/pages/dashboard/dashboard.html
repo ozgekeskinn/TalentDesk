@@ -1,0 +1,59 @@
+<div class="dashboard p-3">
+  <section
+    class="dashboard__header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"
+  >
+    <div class="dashboard__heading d-flex flex-column gap-1">
+      <h1 class="h3 fw-semibold mb-0">Dashboard</h1>
+
+      <p class="text-secondary small mb-0">
+        Track your pipeline and see what needs attention today.
+      </p>
+    </div>
+
+    <div class="dashboard__actions d-flex align-items-center flex-wrap gap-2">
+      <button
+        class="dashboard__date-filter btn btn-outline-secondary d-flex align-items-center gap-2"
+        type="button"
+      >
+        <svg [lucideIcon]="calendarIcon" aria-hidden="true"></svg>
+        <span>Last 30 days</span>
+        <svg [lucideIcon]="chevronDownIcon" aria-hidden="true"></svg>
+      </button>
+
+      <button
+        class="dashboard__create-job-btn btn d-flex align-items-center gap-2"
+        type="button"
+      >
+        <svg [lucideIcon]="plusIcon" aria-hidden="true"></svg>
+        <span>Create Job</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="dashboard__stats">
+    <div class="dashboard__stats-grid row g-3">
+      @for(stat of stats; track stat.title){
+      <div class="dashboard__stat-item col-12 col-md-6 col-xl-3">
+        <app-stat-card [stat]="stat" />
+      </div>
+      }
+    </div>
+  </section>
+
+  <div class="dashboard__insights row g-3 mt-2">
+    <section class="dashboard__pipeline col-12 col-lg-8">
+      <app-hiring-pipeline
+        [stages]="pipelineStages"
+        [openJobsCount]="openJobsCount"
+      />
+    </section>
+
+    <section class="dashboard__ai col-12 col-lg-4">
+      <app-talentdesk-ai [summary]="aiReviewSummary" />
+    </section>
+
+    <section class="dashboard__applicants">
+      <app-recent-applicants [applicants]="recentApplicants" />
+    </section>
+  </div>
+</div>
