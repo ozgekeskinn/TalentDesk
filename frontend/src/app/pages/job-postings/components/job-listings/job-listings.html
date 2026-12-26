@@ -1,0 +1,258 @@
+<div class="job-listings mt-4">
+  <div class="job-listings__container card">
+    <div class="job-listings__header">
+      <div
+        class="job-listings__heading d-flex align-items-center gap-2 flex-wrap"
+      >
+        <h2 class="job-listings__title">Postings Directory</h2>
+        <span class="job-listings__total"
+          >{{jobs().length}} total postings</span
+        >
+      </div>
+    </div>
+
+    <div
+      class="job-listings__controls d-flex flex-column flex-xl-row justify-content-between align-items-start align-items-xl-center gap-3"
+    >
+      <div class="job-listings__tabs d-flex align-items-center gap-2 flex-wrap">
+        @for (tab of tabs; track tab.value) {
+        <button
+          type="button"
+          class="job-listings__tab"
+          [class.job-listings__tab--active]="selectedStatus() === tab.value"
+          (click)="selectedStatus.set(tab.value); currentPage.set(1)"
+        >
+          {{ tab.label }}
+          <span>{{statusCounts()[tab.value]}}</span>
+        </button>
+        }
+      </div>
+
+      <div
+        class="job-listings__toolbar d-flex flex-wrap align-items-center gap-2"
+      >
+        <div class="job-listings__search">
+          <input
+            #searchInput
+            type="search"
+            placeholder="Search job title..."
+            class="job-listings__search-input form-control"
+            [value]="searchTerm()"
+            (input)="searchTerm.set(searchInput.value); currentPage.set(1)"
+          />
+        </div>
+
+        <div class="job-listings__sort">
+          <select
+            #sortSelect
+            class="job-listings__sort-select form-select"
+            aria-label="Sort job postings"
+            [value]="selectedSort()"
+            (change)="changeSort($any(sortSelect.value))"
+          >
+            @for (option of sortOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="job-listings__filters position-relative mb-2">
+          <button
+            type="button"
+            class="job-listings__filter-btn btn"
+            [attr.aria-expanded]="isFilterOpen()"
+            aria-controls="job-filter-panel"
+            (click)="openFilters()"
+          >
+            Filters
+          </button>
+
+          @if (isFilterOpen()) {
+          <div
+            id="job-filter-panel"
+            class="job-listings__filter-panel dropdown-menu show end-0 mt-2 p-3 shadow-sm"
+          >
+            <div class="job-listings__filter-group mb-3">
+              <label for="department-filter" class="form-label">
+                Department
+              </label>
+
+              <select
+                #departmentSelect
+                id="department-filter"
+                class="form-select form-select-sm"
+                [value]="draftDepartment()"
+                (change)="draftDepartment.set(departmentSelect.value)"
+              >
+                <option value="all">All departments</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Product">Product</option>
+                <option value="Human Resources">Human Resources</option>
+                <option value="Sales">Sales</option>
+                <option value="Data & Analytics">Data & Analytics</option>
+              </select>
+            </div>
+
+            <div class="job-listings__filter-group mb-3">
+              <label for="work-model-filter" class="form-label">
+                Work Model
+              </label>
+
+              <select
+                #workModelSelect
+                id="work-model-filter"
+                class="form-select form-select-sm"
+                [value]="draftWorkModel()"
+                (change)="draftWorkModel.set(workModelSelect.value)"
+              >
+                <option value="all">All work models</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+
+            <div
+              class="job-listings__filter-actions d-flex justify-content-between align-items-center gap-2"
+            >
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary"
+                (click)="clearFilters()"
+              >
+                Clear filters
+              </button>
+
+              <button
+                type="button"
+                class="job-listings__apply-btn btn btn-sm"
+                (click)="applyFilters()"
+              >
+                Apply Filters
+              </button>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="job-listings__table-wrapper table-responsive">
+      <table class="job-listings__table table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Job Title</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Applicants</th>
+            <th>Workplace</th>
+            <th>Updated</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (job of paginatedJobs(); track job.id) {
+          <tr>
+            <td>
+              <input type="checkbox" />
+            </td>
+
+            <td>
+              <div class="job-listings__job-title">{{ job.title }}</div>
+
+              <div class="job-listings__job-meta">
+                {{ job.code }} · {{ job.employmentType }}
+              </div>
+            </td>
+
+            <td>{{ job.department }}</td>
+
+            <td>
+              <span
+                class="job-listings__status"
+                [class.job-listings__status--active]="job.status === 'active'"
+                [class.job-listings__status--draft]="job.status === 'draft'"
+                [class.job-listings__status--on_hold]="job.status === 'on_hold'"
+                [class.job-listings__status--closed]="job.status === 'closed'"
+              >
+                {{ job.status | jobStatusLabel }}
+              </span>
+            </td>
+
+            <td>{{ job.applicantCount }}</td>
+            <td>{{ job.workModel }}</td>
+            <td>{{ job.updatedAt | date: "MMM d, y" }}</td>
+
+            <td>
+              <job-actions-menu
+                [job]="job"
+                [isOpen]="job.id === openMenuJobId()"
+                (menuClose)="closeJobMenu($event)"
+                (menuToggle)="toggleJobMenu($event)"
+                (actionSelected)="onJobAction($event)"
+              />
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="8" class="text-center">No job postings found.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div
+      class="job-listings__footer d-flex flex-wrap justify-content-between align-items-center gap-3 p-3"
+    >
+      <!-- PAGINATION INFO -->
+      <div class="job-listings__pagination-info">
+        @if (filteredJobs().length > 0) {
+        <span>
+          Showing {{ (currentPage() - 1) * pageSize + 1 }}–{{ (currentPage() -
+          1) * pageSize + paginatedJobs().length }} of {{ filteredJobs().length
+          }} postings
+        </span>
+        } @else {
+        <span>Showing 0 of 0 postings</span>
+        }
+      </div>
+
+      <div class="job-listings__pagination d-flex align-items-center gap-2">
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-secondary"
+          [disabled]="currentPage() <= 1"
+          (click)="currentPage.update(page => page - 1)"
+        >
+          Previous
+        </button>
+
+        @for (page of pageNumbers(); track page) {
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-secondary"
+          [class.active]="currentPage() === page"
+          [attr.aria-current]="currentPage() === page ? 'page' : null"
+          (click)="currentPage.set(page)"
+        >
+          {{ page }}
+        </button>
+        }
+
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-secondary"
+          [disabled]="currentPage() >= totalPages()"
+          (click)="currentPage.update(page => page + 1)"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,536 @@
+<form [formGroup]="jobForm">
+  <section class="job-form__section">
+    <div class="job-form__section-header">
+      <h2 class="job-form__section-title">Job Basics</h2>
+      <p class="job-form__section-description">
+        Add the essential information for this position.
+      </p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12">
+        <label for="jobTitle" class="form-label">
+          Job Title <span class="text-danger">*</span>
+        </label>
+
+        <input
+          id="jobTitle"
+          type="text"
+          class="form-control"
+          placeholder="e.g. Senior Frontend Developer"
+          formControlName="jobTitle"
+          [class.is-invalid]="
+            jobForm.controls.jobTitle.invalid &&
+            jobForm.controls.jobTitle.touched
+          "
+        />
+
+        @if ( jobForm.controls.jobTitle.invalid &&
+        jobForm.controls.jobTitle.touched ) {
+        <div class="invalid-feedback d-block">
+          @if (jobForm.controls.jobTitle.hasError("required")) { Job title is
+          required. } @else if (jobForm.controls.jobTitle.hasError("minlength"))
+          { Job title must be at least 3 characters. } @else if
+          (jobForm.controls.jobTitle.hasError("maxlength")) { Job title cannot
+          exceed 120 characters. }
+        </div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="department" class="form-label">
+          Department <span class="text-danger">*</span>
+        </label>
+
+        <select
+          id="department"
+          class="form-select"
+          formControlName="department"
+          [class.is-invalid]="
+            jobForm.controls.department.invalid &&
+            jobForm.controls.department.touched
+          "
+        >
+          <option value="" disabled>Select Department</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Design">Design</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Product">Product</option>
+          <option value="Human Resources">Human Resources</option>
+          <option value="Sales">Sales</option>
+          <option value="Data & Analytics">Data & Analytics</option>
+        </select>
+
+        @if ( jobForm.controls.department.invalid &&
+        jobForm.controls.department.touched ) {
+        <div class="invalid-feedback d-block">Department is required.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="employmentType" class="form-label">
+          Employment Type <span class="text-danger">*</span>
+        </label>
+
+        <select
+          id="employmentType"
+          class="form-select"
+          formControlName="employmentType"
+          [class.is-invalid]="
+            jobForm.controls.employmentType.invalid &&
+            jobForm.controls.employmentType.touched
+          "
+        >
+          <option value="" disabled>Select Employment Type</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Contract">Contract</option>
+          <option value="Internship">Internship</option>
+        </select>
+
+        @if ( jobForm.controls.employmentType.invalid &&
+        jobForm.controls.employmentType.touched ) {
+        <div class="invalid-feedback d-block">Employment type is required.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="workModel" class="form-label">
+          Work Model <span class="text-danger">*</span>
+        </label>
+
+        <select
+          id="workModel"
+          class="form-select"
+          formControlName="workModel"
+          [class.is-invalid]="
+            jobForm.controls.workModel.invalid &&
+            jobForm.controls.workModel.touched
+          "
+        >
+          <option value="" disabled>Select Work Model</option>
+          <option value="Remote">Remote</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="On-site">On-site</option>
+        </select>
+
+        @if ( jobForm.controls.workModel.invalid &&
+        jobForm.controls.workModel.touched ) {
+        <div class="invalid-feedback d-block">Work model is required.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="experienceLevel" class="form-label">
+          Experience Level <span class="text-danger">*</span>
+        </label>
+
+        <select
+          id="experienceLevel"
+          class="form-select"
+          formControlName="experienceLevel"
+          [class.is-invalid]="
+            jobForm.controls.experienceLevel.invalid &&
+            jobForm.controls.experienceLevel.touched
+          "
+        >
+          <option value="" disabled>Select Experience Level</option>
+          <option value="Entry Level">Entry Level</option>
+          <option value="Mid Level">Mid Level</option>
+          <option value="Senior Level">Senior Level</option>
+          <option value="Lead">Lead</option>
+        </select>
+
+        @if ( jobForm.controls.experienceLevel.invalid &&
+        jobForm.controls.experienceLevel.touched ) {
+        <div class="invalid-feedback d-block">
+          Experience level is required.
+        </div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="location" class="form-label">
+          Location <span class="text-danger">*</span>
+        </label>
+
+        <input
+          id="location"
+          type="text"
+          class="form-control"
+          placeholder="e.g. Istanbul, Türkiye"
+          formControlName="location"
+          [class.is-invalid]="
+            jobForm.controls.location.invalid &&
+            jobForm.controls.location.touched
+          "
+        />
+
+        @if ( jobForm.controls.location.invalid &&
+        jobForm.controls.location.touched ) {
+        <div class="invalid-feedback d-block">Location is required.</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="job-form__section">
+    <div class="job-form__section-header">
+      <h2 class="job-form__section-title">Job Details</h2>
+      <p class="job-form__section-description">
+        Describe the role, responsibilities, and required qualifications.
+      </p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12">
+        <label for="description" class="form-label">
+          Job Description <span class="text-danger">*</span>
+        </label>
+
+        <textarea
+          id="description"
+          class="form-control"
+          placeholder="Start with a short overview of the role..."
+          formControlName="description"
+          [class.is-invalid]="
+            jobForm.controls.description.invalid &&
+            jobForm.controls.description.touched
+          "
+          rows="5"
+        ></textarea>
+
+        @if ( jobForm.controls.description.invalid &&
+        jobForm.controls.description.touched ) {
+        <div class="invalid-feedback d-block">
+          @if (jobForm.controls.description.hasError("required")) { Job
+          description is required. }
+        </div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="responsibilities" class="form-label">
+          Key Responsibilities <span class="text-danger">*</span>
+        </label>
+
+        <textarea
+          id="responsibilities"
+          class="form-control"
+          placeholder="List the main responsibilities for this role."
+          formControlName="responsibilities"
+          [class.is-invalid]="
+            jobForm.controls.responsibilities.invalid &&
+            jobForm.controls.responsibilities.touched
+          "
+          rows="4"
+        ></textarea>
+
+        @if ( jobForm.controls.responsibilities.invalid &&
+        jobForm.controls.responsibilities.touched ) {
+        <div class="invalid-feedback d-block">
+          Key responsibilities are required.
+        </div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="requirements" class="form-label">
+          Requirements & Qualifications <span class="text-danger">*</span>
+        </label>
+
+        <textarea
+          id="requirements"
+          class="form-control"
+          placeholder="List the qualifications or experience candidates need."
+          formControlName="requirements"
+          [class.is-invalid]="
+            jobForm.controls.requirements.invalid &&
+            jobForm.controls.requirements.touched
+          "
+          rows="4"
+        ></textarea>
+
+        @if ( jobForm.controls.requirements.invalid &&
+        jobForm.controls.requirements.touched ) {
+        <div class="invalid-feedback d-block">
+          Requirements and qualifications are required.
+        </div>
+        }
+      </div>
+
+      <div class="col-12">
+        <label for="skillInput" class="form-label"> Required Skills </label>
+
+        <div class="job-form__skills d-flex flex-wrap gap-2 mb-3">
+          @for ( skill of jobForm.controls.requiredSkills.controls; track skill;
+          let i = $index ) {
+          <span class="job-form__skill">
+            {{ skill.value }}
+
+            <button
+              type="button"
+              class="job-form__skill-remove"
+              [attr.aria-label]="'Remove ' + skill.value"
+              (click)="removeSkill(i)"
+            >
+              ×
+            </button>
+          </span>
+          }
+        </div>
+
+        <div class="job-form__skill-input d-flex gap-2">
+          <input
+            id="skillInput"
+            type="text"
+            class="form-control"
+            placeholder="e.g. Angular, TypeScript, PostgreSQL"
+            [formControl]="skillInput"
+            (keydown.enter)="$event.preventDefault(); addSkill()"
+          />
+
+          <button
+            type="button"
+            class="job-form__skill-add btn btn-outline-secondary"
+            (click)="addSkill()"
+          >
+            Add
+          </button>
+        </div>
+
+        <small class="form-text text-muted d-block mt-2">
+          Enter a skill and press Add or Enter to include it.
+        </small>
+      </div>
+    </div>
+  </section>
+
+  <section class="job-form__section">
+    <div class="job-form__section-header">
+      <h2 class="job-form__section-title">Compensation & Benefits</h2>
+      <p class="job-form__section-description">
+        Share the salary range and benefits candidates can expect.
+      </p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-6">
+        <label for="currency" class="form-label"> Currency </label>
+        <select
+          id="currency"
+          class="form-select"
+          formControlName="currency"
+          [class.is-invalid]="
+            jobForm.controls.currency.invalid &&
+            jobForm.controls.currency.touched
+          "
+        >
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="TRY">TRY</option>
+        </select>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="payPeriod" class="form-label"> Pay Period </label>
+        <select
+          id="payPeriod"
+          class="form-select"
+          formControlName="payPeriod"
+          [class.is-invalid]="
+            jobForm.controls.payPeriod.invalid &&
+            jobForm.controls.payPeriod.touched
+          "
+        >
+          <option value="">Select Pay Period</option>
+          <option value="yearly">Per year</option>
+          <option value="monthly">Per Month</option>
+        </select>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="minimumSalary" class="form-label"> Minimum Salary </label>
+
+        <input
+          id="minimumSalary"
+          type="number"
+          class="form-control"
+          placeholder="e.g. 120000"
+          formControlName="minimumSalary"
+          [class.is-invalid]="
+            jobForm.controls.minimumSalary.invalid &&
+            jobForm.controls.minimumSalary.touched
+          "
+          min="0"
+        />
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="maximumSalary" class="form-label"> Maximum Salary </label>
+
+        <input
+          id="maximumSalary"
+          type="number"
+          class="form-control"
+          placeholder="e.g. 150000"
+          formControlName="maximumSalary"
+          [class.is-invalid]="
+            jobForm.controls.maximumSalary.invalid &&
+            jobForm.controls.maximumSalary.touched
+          "
+          min="0"
+        />
+      </div>
+
+      @if ( jobForm.hasError("salaryRange") &&
+      (jobForm.controls.minimumSalary.touched ||
+      jobForm.controls.maximumSalary.touched) ) {
+      <div class="col-12">
+        <div class="text-danger small" role="alert">
+          Minimum salary cannot exceed maximum salary.
+        </div>
+      </div>
+      } @if ( jobForm.hasError("payRangeRequired") &&
+      (jobForm.controls.showPayRange.touched ||
+      jobForm.controls.minimumSalary.touched ||
+      jobForm.controls.maximumSalary.touched) ) {
+      <div class="col-12">
+        <div class="text-danger small" role="alert">
+          Enter both salary values to display the pay range.
+        </div>
+      </div>
+      }
+
+      <div class="col-12">
+        <label for="benefits" class="form-label"> Benefits </label>
+
+        <textarea
+          id="benefits"
+          class="form-control"
+          placeholder="e.g. Health insurance, paid time off, and a learning budget"
+          formControlName="benefits"
+          [class.is-invalid]="
+            jobForm.controls.benefits.invalid &&
+            jobForm.controls.benefits.touched
+          "
+          rows="3"
+        ></textarea>
+      </div>
+
+      <div class="col-12">
+        <div
+          class="job-form__pay-visibility d-flex align-items-center justify-content-between gap-3"
+        >
+          <div class="job-form__pay-visibility-info">
+            <label for="showPayRange" class="job-form__pay-visibility-title">
+              Show Pay Range
+            </label>
+
+            <p class="job-form__pay-visibility-description mb-0">
+              Display the salary range on the public posting.
+            </p>
+          </div>
+
+          <div class="form-check form-switch mb-0">
+            <input
+              id="showPayRange"
+              type="checkbox"
+              role="switch"
+              class="form-check-input"
+              formControlName="showPayRange"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="job-form__section">
+    <div class="job-form__section-header">
+      <h2 class="job-form__section-title">Hiring & Publishing</h2>
+
+      <p class="job-form__section-description">
+        Set ownership and decide where candidates can find this job.
+      </p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-6">
+        <label for="hiringLead" class="form-label"> Hiring Lead </label>
+
+        <select
+          id="hiringLead"
+          class="form-select"
+          formControlName="hiringLead"
+        >
+          <option value="">Select a teammate</option>
+        </select>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="applicationDeadline" class="form-label">
+          Application Deadline
+        </label>
+
+        <input
+          id="applicationDeadline"
+          type="date"
+          class="form-control"
+          formControlName="applicationDeadline"
+        />
+      </div>
+
+      <div class="col-12">
+        <div
+          class="job-form__careers-visibility d-flex align-items-center justify-content-between gap-3"
+        >
+          <div class="job-form__careers-visibility-info">
+            <label
+              for="showOnCareersPage"
+              class="job-form__careers-visibility-title"
+            >
+              Show on Careers Page
+            </label>
+
+            <p class="job-form__careers-visibility-description mb-0">
+              List this job on your company's careers page after publishing.
+            </p>
+          </div>
+
+          <div class="form-check form-switch mb-0">
+            <input
+              id="showOnCareersPage"
+              type="checkbox"
+              role="switch"
+              class="form-check-input"
+              formControlName="showOnCareersPage"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="job-form__actions d-flex justify-content-end gap-3 mt-4">
+    <button
+      type="button"
+      class="btn job-form__btn-cancel"
+      (click)="cancelled.emit()"
+    >
+      Cancel
+    </button>
+
+    <button type="button" class="btn job-form__btn-draft" (click)="saveDraft()">
+      Save Draft
+    </button>
+
+    <button
+      type="button"
+      class="btn job-form__btn-publish"
+      (click)="publishJob()"
+    >
+      Publish Job
+    </button>
+  </div>
+</form>

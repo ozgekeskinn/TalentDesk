@@ -1,0 +1,36 @@
+<div class="job-actions-menu position-relative">
+  <button
+    type="button"
+    class="job-actions-menu__trigger btn btn-sm"
+    aria-label="Job actions"
+    [attr.aria-expanded]="isOpen()"
+    (click)="onToggleMenu()"
+    cdkOverlayOrigin
+    #menuOrigin="cdkOverlayOrigin"
+  >
+    ⋯
+  </button>
+
+  <ng-template
+    cdkConnectedOverlay
+    [cdkConnectedOverlayOrigin]="menuOrigin"
+    [cdkConnectedOverlayOpen]="isOpen()"
+    [cdkConnectedOverlayPositions]="menuPositions"
+    (overlayOutsideClick)="onCloseMenu()"
+    (overlayKeydown)="$event.key==='Escape' && onCloseMenu()"
+  >
+    <div class="job-actions-menu__dropdown">
+      @for (option of availableActions(); track option.action){
+      <button
+        type="button"
+        class="job-actions-menu__item btn"
+        [class.job-actions-menu__item--danger]="option.danger === true"
+        (click)="onActionSelect(option.action)"
+      >
+        <svg [lucideIcon]="option.icon" aria-hidden="true"></svg>
+        {{option.label}}
+      </button>
+      }
+    </div>
+  </ng-template>
+</div>

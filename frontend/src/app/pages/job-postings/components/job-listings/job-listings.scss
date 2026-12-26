@@ -1,0 +1,205 @@
+.job-listings {
+  &__container {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+  }
+
+  &__header {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  &__heading {
+    min-height: 32px;
+  }
+
+  &__total {
+    color: var(--color-text-secondary);
+    background-color: var(--color-primary-light);
+    font-size: 12px;
+  }
+
+  &__table {
+    background-color: var(--color-surface);
+
+    thead {
+      --bs-table-bg: #f5f7f6;
+    }
+  }
+
+  &__table th {
+    color: var(--color-text-secondary);
+    font-weight: var(--font-semibold);
+  }
+
+  &__job-title {
+    font-weight: var(--font-bold);
+    font-size: 15px;
+  }
+
+  &__job-meta {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: var(--font-semibold);
+    white-space: nowrap;
+
+    &--active {
+      background-color: #e7f5ec;
+      color: #20663d;
+    }
+
+    &--draft {
+      background-color: #f0f1f3;
+      color: #58636b;
+    }
+
+    &--on_hold {
+      background-color: #fff3d7;
+      color: #88620f;
+    }
+
+    &--closed {
+      background-color: #fbe9e8;
+      color: #9a403a;
+    }
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: var(--font-bold);
+    margin-bottom: 0;
+    letter-spacing: -0.02em;
+  }
+
+  &__total {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary-light);
+    color: var(--color-text-secondary);
+    font-size: 11px;
+    font-weight: var(--font-medium);
+    white-space: nowrap;
+  }
+
+  &__controls {
+    padding: 0 var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+    min-height: 64px;
+  }
+
+  &__tabs {
+    padding: 0;
+  }
+
+  &__tab {
+    border: none;
+    background: transparent;
+    color: var(--color-text-secondary);
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: var(--font-medium);
+    border-bottom: 2px solid transparent;
+    transition: 0.2s ease;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+
+    &--active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+      font-weight: var(--font-semibold);
+    }
+  }
+
+  &__toolbar {
+    padding: 0;
+  }
+
+  &__search-input {
+    min-width: 220px;
+    border-radius: var(--radius-sm);
+    border-color: var(--color-border);
+    font-size: 13px;
+
+    &:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-light);
+    }
+  }
+
+  &__filter-btn {
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: 13px;
+
+    &:hover {
+      background-color: var(--color-primary-light);
+    }
+  }
+
+  &__filter-panel {
+    min-width: 280px;
+    max-width: calc(100vw - 48px);
+    z-index: 1050;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+  }
+
+  &__filter-group {
+    .form-label {
+      font-size: 12px;
+      font-weight: var(--font-semibold);
+      color: var(--color-text-secondary);
+    }
+  }
+
+  &__apply-btn {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-weight: var(--font-medium);
+    border-radius: var(--radius-sm);
+    padding: 6px 14px;
+
+    &:hover {
+      background-color: var(--color-primary-hover);
+      color: var(--color-surface);
+    }
+  }
+
+  &__sort {
+    min-width: 180px;
+  }
+
+  &__sort-select {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    font-size: 13px;
+    font-weight: var(--font-medium);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-text-secondary);
+    }
+
+    &:focus {
+      border-color: var(--color-primary);
+      box-shadow: none;
+    }
+  }
+}
