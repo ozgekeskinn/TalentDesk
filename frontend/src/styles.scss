@@ -1,29 +1,27 @@
 // Global SCSS styles
+@import "@angular/cdk/overlay-prebuilt.css";
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  color: var(--color-text-primary);
-  background-color: var(--color-surface);
-}
-
 :root {
-  --color-sidebar: #faf7f2;
+  --color-background: #f3f3ee;
+  --color-sidebar: #fafaf7;
   --color-surface: #ffffff;
-  --color-surface-muted: #f7f5f2;
+  --color-surface-muted: #f5f7f6;
 
-  --color-text-primary: #252329;
-  --color-text-secondary: #64748b;
+  --color-text-primary: #222a2d;
+  --color-text-secondary: #5f6d72;
 
-  --color-primary: #704c61;
-  --color-primary-light: #ede1e7;
-  --color-hover: #f0eae7;
+  --color-primary: #263a40;
+  --color-primary-hover: #1b2d33;
+  --color-primary-light: #e8eff0;
+  --color-hover: #e8eff0;
 
-  --color-border: #e9e2da;
+  --color-border: #e4e8e6;
 
   --radius-sm: 8px;
   --radius-md: 10px;
@@ -42,4 +40,10 @@ body {
   --space-4: 16px;
   --space-6: 24px;
   --space-8: 32px;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
 }

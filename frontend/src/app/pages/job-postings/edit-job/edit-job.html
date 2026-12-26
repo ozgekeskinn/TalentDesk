@@ -1,0 +1,12 @@
+@if (selectedJob) {
+<job-form [initialValue]="selectedJob" (cancelled)="onCancel()" />
+} @else {
+<div class="edit-job__not-found">
+  <h2>Job details not available</h2>
+  <p>The details for this job are not available yet.</p>
+
+  <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">
+    Back to Jobs
+  </button>
+</div>
+}
