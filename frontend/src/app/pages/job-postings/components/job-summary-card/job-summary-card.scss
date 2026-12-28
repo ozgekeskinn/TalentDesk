@@ -1,6 +1,7 @@
 .job-summary-card {
   background-color: var(--color-surface);
   border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
 
   &--featured {
     background-color: var(--color-primary);
@@ -14,9 +15,6 @@
   &__body {
     margin: 0;
     padding: var(--space-6);
-  }
-
-  &__header {
   }
 
   &__title {

@@ -17,7 +17,4 @@ export class Header {
   readonly searchIcon = LucideSearch;
   readonly bellIcon = LucideBell;
   readonly menuIcon = LucideMenu;
-
-  readonly isMenuOpen = input(false);
-  readonly menuToggle = output<void>();
 }

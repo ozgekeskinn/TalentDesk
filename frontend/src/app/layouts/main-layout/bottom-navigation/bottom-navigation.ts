@@ -20,11 +20,11 @@ export interface NavigationItem {
 
 @Component({
   imports: [LucideDynamicIcon, RouterLink, RouterLinkActive],
-  selector: "sidebar",
-  styleUrl: "./sidebar.scss",
-  templateUrl: "./sidebar.html",
+  selector: "bottom-navigation",
+  styleUrl: "./bottom-navigation.scss",
+  templateUrl: "./bottom-navigation.html",
 })
-export class Sidebar {
+export class BottomNavigation {
   navigationItems: NavigationItem[] = [
     {
       title: "Dashboard",
@@ -56,11 +56,10 @@ export class Sidebar {
       route: "/ai-assistant",
       icon: LucideSparkles,
     },
+    {
+      title: "Settings",
+      route: "/settings",
+      icon: LucideSettings,
+    },
   ];
-
-  footerItems: NavigationItem = {
-    title: "Settings",
-    route: "/settings",
-    icon: LucideSettings,
-  };
 }

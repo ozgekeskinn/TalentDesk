@@ -1,3 +1,12 @@
 .breadcrumb {
   --bs-breadcrumb-divider: "›";
+  --bs-breadcrumb-divider-color: rgba(255, 255, 255, 0.65);
+
+  &-item {
+    color: var(--color-surface);
+
+    &.active {
+      color: var(--color-surface);
+    }
+  }
 }

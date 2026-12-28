@@ -14,23 +14,29 @@
     min-height: 32px;
   }
 
-  &__total {
-    color: var(--color-text-secondary);
-    background-color: var(--color-primary-light);
-    font-size: 12px;
-  }
-
   &__table {
     background-color: var(--color-surface);
 
     thead {
-      --bs-table-bg: #f5f7f6;
+      --bs-table-bg: var(--color-surface-muted);
     }
   }
 
   &__table th {
     color: var(--color-text-secondary);
     font-weight: var(--font-semibold);
+  }
+
+  &__row > td {
+    background-color: var(--color-surface);
+
+    transition: background-color var(--transition-normal) var(--ease-smooth);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &__row:hover > td {
+      background-color: var(--color-hover);
+    }
   }
 
   &__job-title {
@@ -53,23 +59,23 @@
     white-space: nowrap;
 
     &--active {
-      background-color: #e7f5ec;
-      color: #20663d;
+      background-color: #eaf5ee;
+      color: #286444;
     }
 
     &--draft {
-      background-color: #f0f1f3;
-      color: #58636b;
+      background-color: #f4eef1;
+      color: #705362;
     }
 
     &--on_hold {
-      background-color: #fff3d7;
-      color: #88620f;
+      background-color: #fff4df;
+      color: #91631c;
     }
 
     &--closed {
-      background-color: #fbe9e8;
-      color: #9a403a;
+      background-color: #fae9ec;
+      color: #963f50;
     }
   }
 
@@ -100,6 +106,10 @@
 
   &__tabs {
     padding: 0;
+
+    transition:
+      color var(--transition-normal) var(--ease-smooth),
+      border-color var(--transition-normal) var(--ease-smooth);
   }
 
   &__tab {

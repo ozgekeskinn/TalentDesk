@@ -8,20 +8,21 @@
 }
 
 :root {
-  --color-background: #f3f3ee;
-  --color-sidebar: #fafaf7;
+  --color-background: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-muted: #f5f7f6;
+  --color-surface-muted: #faf7f7;
 
-  --color-text-primary: #222a2d;
-  --color-text-secondary: #5f6d72;
+  --color-text: #1e1417;
+  --color-text-primary: #1e1417;
+  --color-text-secondary: #665c5f;
 
-  --color-primary: #263a40;
-  --color-primary-hover: #1b2d33;
-  --color-primary-light: #e8eff0;
-  --color-hover: #e8eff0;
+  --color-primary: #34101c;
+  --color-primary-hover: #4a1b2a;
+  --color-primary-light: #f4e7eb;
+  --color-accent: #7a2a3e;
 
-  --color-border: #e4e8e6;
+  --color-hover: #f4e7eb;
+  --color-border: #e7e1e2;
 
   --radius-sm: 8px;
   --radius-md: 10px;
@@ -40,6 +41,45 @@
   --space-4: 16px;
   --space-6: 24px;
   --space-8: 32px;
+
+  // Animation
+  --transition-fast: 100ms;
+  --transition-normal: 220ms;
+  --ease-smooth: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  // Card effects
+  --color-card-hover: #faf7f7;
+  --color-border-hover: #e3c9cb;
+  --shadow-card-hover: 0 10px 28px rgba(52, 16, 28, 0.08);
+}
+
+.card-hover {
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast) var(--ease-smooth),
+    border-color var(--transition-normal) var(--ease-smooth),
+    box-shadow var(--transition-normal) var(--ease-smooth),
+    transform var(--transition-normal) var(--ease-smooth);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover {
+    background-color: var(--color-card-hover);
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hover {
+    transition: none;
+  }
+
+  .card-hover:hover {
+    transform: none;
+  }
 }
 
 body {
