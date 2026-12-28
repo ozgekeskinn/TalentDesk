@@ -1,22 +1,26 @@
 <header class="header">
   <div class="header__heading">
-    <button
-      class="header__menu-toggle"
-      type="button"
-      aria-controls="primary-sidebar"
-      [attr.aria-expanded]="isMenuOpen()"
-      [attr.aria-label]="isMenuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
-      (click)="menuToggle.emit()"
+    <a
+      class="header__brand"
+      routerLink="/dashboard"
+      aria-label="TalentDesk home"
     >
-      <svg [lucideIcon]="menuIcon" aria-hidden="true"></svg>
-    </button>
+      <img
+        class="header__brand-image"
+        src="/assets/talentdesk-logo.png"
+        alt="TalentDesk"
+      />
+    </a>
 
-    <breadcrumb></breadcrumb>
+    <div class="header__breadcrumb">
+      <breadcrumb></breadcrumb>
+    </div>
   </div>
 
   <div class="header__actions">
     <div class="header__search">
-      <svg [lucideIcon]="searchIcon" aria-label="true"></svg>
+      <svg [lucideIcon]="searchIcon" aria-hidden="true"></svg>
+
       <input
         class="header__search-input"
         type="search"

@@ -140,7 +140,7 @@
     </div>
 
     <div class="job-listings__table-wrapper table-responsive">
-      <table class="job-listings__table table table-hover align-middle mb-0">
+      <table class="job-listings__table table align-middle mb-0">
         <thead>
           <tr>
             <th></th>
@@ -156,7 +156,7 @@
 
         <tbody>
           @for (job of paginatedJobs(); track job.id) {
-          <tr>
+          <tr class="job-listings__row">
             <td>
               <input type="checkbox" />
             </td>

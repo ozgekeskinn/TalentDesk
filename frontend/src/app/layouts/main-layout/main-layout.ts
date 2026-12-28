@@ -1,10 +1,10 @@
 import { Component, signal } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
-import { Sidebar } from "./sidebar/sidebar";
+import { BottomNavigation } from "./bottom-navigation/bottom-navigation";
 import { Header } from "./header/header";
 
 @Component({
-  imports: [RouterOutlet, Sidebar, Header],
+  imports: [RouterOutlet, BottomNavigation, Header],
   selector: "main-layout",
   styleUrl: "./main-layout.scss",
   templateUrl: "./main-layout.html",

@@ -1,0 +1,19 @@
+<div class="sidebar">
+  <nav aria-label="Main navigation">
+    <ul class="sidebar__menu">
+      @for (nav of navigationItems; track nav.route){
+      <li class="sidebar__item">
+        <a
+          class="sidebar__link"
+          [routerLink]="nav.route"
+          routerLinkActive="sidebar__link-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <svg [lucideIcon]="nav.icon"></svg>
+          <span class="sidebar__label">{{nav.title}}</span>
+        </a>
+      </li>
+      }
+    </ul>
+  </nav>
+</div>

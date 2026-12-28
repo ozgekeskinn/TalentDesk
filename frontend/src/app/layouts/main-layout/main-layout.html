@@ -8,22 +8,13 @@
   ></button>
   }
 
-  <aside
-    id="primary-sidebar"
-    class="layout__sidebar"
-    [class.layout__sidebar--open]="isSidebarOpen()"
-  >
-    <sidebar></sidebar>
-  </aside>
-
   <div class="layout__body">
-    <app-header
-      [isMenuOpen]="isSidebarOpen()"
-      (menuToggle)="toggleSidebar()"
-    ></app-header>
+    <app-header (menuToggle)="toggleSidebar()"></app-header>
 
     <main class="layout__content">
       <router-outlet></router-outlet>
     </main>
   </div>
+
+  <bottom-navigation></bottom-navigation>
 </div>
