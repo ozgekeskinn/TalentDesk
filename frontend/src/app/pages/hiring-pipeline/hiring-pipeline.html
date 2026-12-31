@@ -1,0 +1,98 @@
+<section class="hiring-pipeline p-4">
+  <page-header
+    eyebrow="Recruiting"
+    title="Hiring Pipeline"
+    subtitle="Track applications through every stage of the recruitment process."
+    link="/candidates/create"
+    btn="Add Candidate"
+    actionVerb="Add"
+  />
+
+  <div class="hiring-pipeline__summary mt-3">
+    <div class="row g-3">
+      @for (card of summaryCards(); track card.key) {
+      <div class="col-12 col-sm-6 col-xl-3">
+        <summary-card
+          [title]="card.title"
+          [count]="card.count"
+          [icon]="card.icon"
+          [featured]="card.featured"
+        />
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="hiring-pipeline__toolbar mt-4">
+    <div class="hiring-pipeline__toolbar-header">
+      <h2 class="hiring-pipeline__toolbar-title mb-0">Filter Applications</h2>
+
+      <span class="hiring-pipeline__result-count">
+        {{ filteredApplications().length }} applications
+      </span>
+    </div>
+
+    <div class="hiring-pipeline__filters">
+      <div class="hiring-pipeline__search">
+        <input
+          #searchInput
+          type="search"
+          class="form-control hiring-pipeline__filter-control"
+          placeholder="Search candidate or job..."
+          aria-label="Search candidates or job postings"
+          [value]="searchTerm()"
+          (input)="searchTerm.set(searchInput.value)"
+        />
+      </div>
+
+      <div class="hiring-pipeline__job-filter">
+        <select
+          #jobSelect
+          class="form-select hiring-pipeline__filter-control"
+          aria-label="Filter by job posting"
+          [value]="selectedJobCode()"
+          (change)="selectedJobCode.set(jobSelect.value)"
+        >
+          <option value="all">All Job Postings</option>
+
+          @for (job of availableJobs; track job.id) {
+          <option [value]="job.code">{{ job.title }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="hiring-pipeline__department-filter">
+        <select
+          #departmentSelect
+          class="form-select hiring-pipeline__filter-control"
+          aria-label="Filter by department"
+          [value]="selectedDepartment()"
+          (change)="selectedDepartment.set(departmentSelect.value)"
+        >
+          <option value="all">All Departments</option>
+
+          @for (department of availableDepartments; track department) {
+          <option [value]="department">{{ department }}</option>
+          }
+        </select>
+      </div>
+
+      <button
+        type="button"
+        class="hiring-pipeline__clear-btn"
+        (click)="clearFilters()"
+      >
+        Clear filters
+      </button>
+    </div>
+  </div>
+
+  <div class="hiring-pipeline__board mt-4">
+    <pipeline-board
+      [applications]="filteredApplications()"
+      [candidates]="candidates"
+      [jobs]="jobs"
+      (stageChanged)="onStageChanged($event)"
+    />
+  </div>
+</section>
