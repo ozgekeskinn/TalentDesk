@@ -1,0 +1,41 @@
+<div
+  class="interview-calendar__header d-flex align-items-center justify-content-between"
+>
+  <h2 class="interview-calendar__title mb-0">{{ monthLabel() }}</h2>
+
+  <div class="interview-calendar__navigation d-flex gap-2">
+    <button
+      type="button"
+      class="btn interview-calendar__nav-btn"
+      aria-label="Previous month"
+      (click)="previousMonth()"
+    >
+      ‹
+    </button>
+
+    <button
+      type="button"
+      class="btn interview-calendar__nav-btn"
+      aria-label="Next month"
+      (click)="nextMonth()"
+    >
+      ›
+    </button>
+  </div>
+</div>
+
+<div class="interview-calendar__grid">
+  @for (day of weekDays; track day) {
+  <span class="interview-calendar__weekday"> {{ day }} </span>
+  } @for (day of calendarDays(); track day.date.getTime()) {
+  <button
+    type="button"
+    class="interview-calendar__day"
+    [class.interview-calendar__day--outside]="!day.isCurrentMonth"
+    [class.interview-calendar__day--selected]="day.isCurrentMonth && day.date.toDateString() === selectedDate().toDateString()"
+    (click)="selectDate(day.date)"
+  >
+    {{ day.date.getDate() }}
+  </button>
+  }
+</div>

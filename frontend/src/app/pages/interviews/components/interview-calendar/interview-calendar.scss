@@ -1,0 +1,117 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.interview-calendar {
+  &__header {
+    margin-bottom: var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: 20px;
+    font-weight: var(--font-bold);
+    white-space: nowrap;
+  }
+
+  &__nav-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    color: var(--color-primary);
+    font-size: 24px;
+
+    &:hover {
+      background-color: var(--color-hover);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--space-1);
+    width: 100%;
+  }
+
+  &__weekday {
+    padding: var(--space-2) 0;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    font-weight: var(--font-medium);
+    text-align: center;
+  }
+
+  &--has-interview::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+  }
+
+  &--selected::after {
+    background-color: var(--color-surface);
+  }
+
+  &__day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-height: 44px;
+    aspect-ratio: 1;
+
+    border: none;
+    border-radius: var(--radius-circle);
+
+    background-color: transparent;
+    color: var(--color-text-primary);
+
+    font-size: 13px;
+    font-weight: var(--font-medium);
+
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+
+    &:hover {
+      background-color: var(--color-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    &--outside {
+      color: var(--color-text-secondary);
+      opacity: 0.4;
+    }
+
+    &--selected {
+      background-color: var(--color-primary);
+      color: #fff;
+      font-weight: var(--font-semibold);
+      opacity: 1;
+
+      &:hover {
+        background-color: var(--color-primary-hover);
+      }
+    }
+  }
+}

@@ -1,0 +1,219 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.daily-interviews {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  container-type: inline-size;
+
+  &__header h2 {
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: var(--font-bold);
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  &__row {
+    padding: var(--space-2);
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) minmax(0, 110px) max-content;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    transition:
+      background-color var(--transition-normal) var(--ease-smooth),
+      border-color var(--transition-normal) var(--ease-smooth);
+
+    &:hover {
+      background-color: var(--color-card-hover);
+      border-color: var(--color-border-hover);
+    }
+  }
+
+  &__start-time {
+    font-size: 15px;
+    font-weight: var(--font-semibold);
+    line-height: 1.2;
+    color: var(--color-text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__duration {
+    font-size: 10px;
+    font-weight: var(--font-medium);
+    color: var(--color-text-secondary);
+  }
+
+  &__candidate-info,
+  &__candidate {
+    min-width: 0;
+  }
+
+  &__avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    padding: 2px;
+    border-radius: var(--radius-circle);
+    background-color: var(--color-primary-light);
+
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: var(--font-semibold);
+  }
+
+  &__candidate {
+    h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: var(--font-semibold);
+      color: var(--color-text-primary);
+
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--color-text-secondary);
+
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__interviewer {
+    min-width: 0;
+    font-size: 12px;
+    font-weight: var(--font-medium);
+    color: var(--color-text-secondary);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+
+  &__mode {
+    font-size: 12px;
+    font-weight: var(--font-medium);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+
+    font-size: 11px;
+    font-weight: var(--font-semibold);
+    line-height: 1.3;
+    white-space: nowrap;
+
+    &--scheduled {
+      background-color: var(--color-stage-offer-bg);
+      color: var(--color-stage-offer-text);
+    }
+
+    &--in_progress {
+      background-color: var(--color-stage-screening-bg);
+      color: var(--color-stage-screening-text);
+    }
+
+    &--completed {
+      background-color: var(--color-stage-hired-bg);
+      color: var(--color-stage-hired-text);
+    }
+
+    &--cancelled {
+      background-color: var(--color-stage-rejected-bg);
+      color: var(--color-stage-rejected-text);
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    padding: var(--space-6);
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+}
+
+@container (max-width: 660px) {
+  .daily-interviews {
+    &__row {
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      row-gap: var(--space-2);
+    }
+
+    &__interviewer {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    &__details {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
+  }
+}
+
+@container (max-width: 430px) {
+  .daily-interviews {
+    &__row {
+      grid-template-columns: 50px minmax(0, 1fr);
+    }
+
+    &__interviewer {
+      grid-column: 2;
+      grid-row: auto;
+    }
+
+    &__details {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+}

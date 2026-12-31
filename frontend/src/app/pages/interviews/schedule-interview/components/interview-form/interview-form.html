@@ -1,0 +1,350 @@
+<form
+  class="interview-form"
+  [formGroup]="interviewForm"
+  (ngSubmit)="submit()"
+  novalidate
+>
+  <div class="row g-3">
+    <div class="col-12 col-lg-7">
+      <section class="interview-form__card">
+        <div class="interview-form__section-header">
+          <h2 class="interview-form__title">Interview Details</h2>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label for="applicationId" class="form-label">
+              Candidate / Job Application <span class="text-danger">*</span>
+            </label>
+
+            <select
+              id="applicationId"
+              class="form-select"
+              formControlName="applicationId"
+              [class.is-invalid]="
+                interviewForm.controls.applicationId.invalid &&
+                interviewForm.controls.applicationId.touched
+              "
+            >
+              <option [ngValue]="null">Select a candidate and position</option>
+
+              @for (application of applicationOptions; track application.id) {
+              <option [ngValue]="application.id">
+                {{ application.candidateName }} — {{ application.jobTitle }}
+              </option>
+              }
+            </select>
+
+            @if ( interviewForm.controls.applicationId.invalid &&
+            interviewForm.controls.applicationId.touched ) {
+            <div class="invalid-feedback">
+              Please select a candidate application.
+            </div>
+            }
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="type" class="form-label">
+              Interview Type <span class="text-danger">*</span>
+            </label>
+
+            <select id="type" class="form-select" formControlName="type">
+              @for (type of interviewTypes; track type) {
+              <option [ngValue]="type">
+                {{ type === "hr" ? "HR" : type === "technical" ? "Technical" :
+                type === "hiring_manager" ? "Hiring Manager" : "Final" }}
+              </option>
+              }
+            </select>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="mode" class="form-label">
+              Interview Mode <span class="text-danger">*</span>
+            </label>
+
+            <select id="mode" class="form-select" formControlName="mode">
+              @for (mode of interviewModes; track mode) {
+              <option [ngValue]="mode">
+                {{ mode === "video" ? "Video" : mode === "phone" ? "Phone" : "In
+                Person" }}
+              </option>
+              }
+            </select>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <label for="date" class="form-label">
+              Date <span class="text-danger">*</span>
+            </label>
+
+            <input
+              id="date"
+              type="date"
+              class="form-control"
+              formControlName="date"
+              [class.is-invalid]="
+                interviewForm.controls.date.invalid &&
+                interviewForm.controls.date.touched
+              "
+            />
+
+            @if ( interviewForm.controls.date.invalid &&
+            interviewForm.controls.date.touched ) {
+            <div class="invalid-feedback">Date is required.</div>
+            }
+          </div>
+
+          <div class="col-12 col-md-4">
+            <label for="startTime" class="form-label">
+              Start Time <span class="text-danger">*</span>
+            </label>
+
+            <input
+              id="startTime"
+              type="time"
+              class="form-control"
+              formControlName="startTime"
+              [class.is-invalid]="
+                interviewForm.controls.startTime.invalid &&
+                interviewForm.controls.startTime.touched
+              "
+            />
+
+            @if ( interviewForm.controls.startTime.invalid &&
+            interviewForm.controls.startTime.touched ) {
+            <div class="invalid-feedback">Start time is required.</div>
+            }
+          </div>
+
+          <div class="col-12 col-md-4">
+            <label for="durationMinutes" class="form-label">
+              Duration (min) <span class="text-danger">*</span>
+            </label>
+
+            <input
+              id="durationMinutes"
+              type="number"
+              min="1"
+              step="1"
+              class="form-control"
+              formControlName="durationMinutes"
+              [class.is-invalid]="
+                interviewForm.controls.durationMinutes.invalid &&
+                interviewForm.controls.durationMinutes.touched
+              "
+            />
+
+            @if ( interviewForm.controls.durationMinutes.invalid &&
+            interviewForm.controls.durationMinutes.touched ) {
+            <div class="invalid-feedback">
+              Duration must be at least 1 minute.
+            </div>
+            }
+          </div>
+
+          <div class="col-12">
+            <label for="interviewerId" class="form-label">
+              Interviewer <span class="text-danger">*</span>
+            </label>
+
+            <select
+              id="interviewerId"
+              class="form-select"
+              formControlName="interviewerId"
+              [class.is-invalid]="
+                interviewForm.controls.interviewerId.invalid &&
+                interviewForm.controls.interviewerId.touched
+              "
+            >
+              <option [ngValue]="null">Select an interviewer</option>
+
+              @for (interviewer of interviewers; track interviewer.id) {
+              <option [ngValue]="interviewer.id">
+                {{ interviewer.fullName }}
+              </option>
+              }
+            </select>
+
+            @if ( interviewForm.controls.interviewerId.invalid &&
+            interviewForm.controls.interviewerId.touched ) {
+            <div class="invalid-feedback">Please select an interviewer.</div>
+            }
+          </div>
+
+          @if (interviewForm.controls.mode.value === "video") {
+          <div class="col-12">
+            <label for="meetingUrl" class="form-label">
+              Meeting Link <span class="text-danger">*</span>
+            </label>
+
+            <input
+              id="meetingUrl"
+              type="url"
+              class="form-control"
+              placeholder="https://meet.google.com/..."
+              formControlName="meetingUrl"
+              [class.is-invalid]="
+                  interviewForm.controls.meetingUrl.invalid &&
+                  interviewForm.controls.meetingUrl.touched
+                "
+            />
+
+            @if ( interviewForm.controls.meetingUrl.invalid &&
+            interviewForm.controls.meetingUrl.touched ) {
+            <div class="invalid-feedback">
+              Enter a valid HTTP or HTTPS meeting link.
+            </div>
+            }
+          </div>
+          } @if (interviewForm.controls.mode.value === "in_person") {
+          <div class="col-12">
+            <label for="location" class="form-label">
+              Location <span class="text-danger">*</span>
+            </label>
+
+            <input
+              id="location"
+              type="text"
+              class="form-control"
+              placeholder="Enter office or meeting location"
+              formControlName="location"
+              [class.is-invalid]="
+                  interviewForm.controls.location.invalid &&
+                  interviewForm.controls.location.touched
+                "
+            />
+
+            @if ( interviewForm.controls.location.invalid &&
+            interviewForm.controls.location.touched ) {
+            <div class="invalid-feedback">Location is required.</div>
+            }
+          </div>
+          }
+
+          <div class="col-12">
+            <label for="notes" class="form-label">
+              Notes
+              <span class="interview-form__optional">(optional)</span>
+            </label>
+
+            <textarea
+              id="notes"
+              class="form-control"
+              rows="4"
+              maxlength="1000"
+              placeholder="Add interview notes..."
+              formControlName="notes"
+              [class.is-invalid]="
+                interviewForm.controls.notes.invalid &&
+                interviewForm.controls.notes.touched
+              "
+            ></textarea>
+
+            @if ( interviewForm.controls.notes.invalid &&
+            interviewForm.controls.notes.touched ) {
+            <div class="invalid-feedback">
+              Notes cannot exceed 1000 characters.
+            </div>
+            }
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <aside class="interview-form__card interview-form__summary">
+        <div class="interview-form__section-header">
+          <h2 class="interview-form__title">Interview Summary</h2>
+        </div>
+
+        <div class="interview-form__summary-list">
+          <div class="interview-form__summary-row">
+            <span>Candidate</span>
+
+            <strong>
+              @if (interviewForm.controls.applicationId.value) { @for (
+              application of applicationOptions; track application.id ) { @if (
+              application.id === interviewForm.controls.applicationId.value ) {
+              {{ application.candidateName }} } } } @else { — }
+            </strong>
+          </div>
+
+          <div class="interview-form__summary-row">
+            <span>Interviewer</span>
+
+            <strong>
+              @if (interviewForm.controls.interviewerId.value) { @for
+              (interviewer of interviewers; track interviewer.id) { @if (
+              interviewer.id === interviewForm.controls.interviewerId.value ) {
+              {{ interviewer.fullName }} } } } @else { — }
+            </strong>
+          </div>
+
+          <div class="interview-form__summary-row">
+            <span>Interview Type</span>
+
+            <strong>
+              {{ interviewForm.controls.type.value === "hr" ? "HR" :
+              interviewForm.controls.type.value === "technical" ? "Technical" :
+              interviewForm.controls.type.value === "hiring_manager" ? "Hiring
+              Manager" : "Final" }}
+            </strong>
+          </div>
+
+          <div class="interview-form__summary-row">
+            <span>Date & Time</span>
+
+            <strong>
+              @if ( interviewForm.controls.date.value &&
+              interviewForm.controls.startTime.value ) { {{
+              interviewForm.controls.date.value }} · {{
+              interviewForm.controls.startTime.value }} } @else { — }
+            </strong>
+          </div>
+
+          <div class="interview-form__summary-row">
+            <span>Duration</span>
+
+            <strong>
+              {{ interviewForm.controls.durationMinutes.value }} min
+            </strong>
+          </div>
+
+          <div class="interview-form__summary-row">
+            <span>Mode</span>
+
+            <strong>
+              {{ interviewForm.controls.mode.value === "video" ? "Video" :
+              interviewForm.controls.mode.value === "phone" ? "Phone" : "In
+              Person" }}
+            </strong>
+          </div>
+        </div>
+
+        <div class="interview-form__info">
+          <p>
+            The interview will be added to the calendar with
+            <strong>Scheduled</strong> status.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="interview-form__actions">
+    <p class="interview-form__required-note">
+      <span class="text-danger">*</span> Required fields
+    </p>
+
+    <div class="interview-form__buttons">
+      <button type="button" class="interview-form__cancel" (click)="cancel()">
+        Cancel
+      </button>
+
+      <button type="submit" class="interview-form__submit">
+        Schedule Interview
+      </button>
+    </div>
+  </div>
+</form>

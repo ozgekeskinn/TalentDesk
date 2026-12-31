@@ -1,0 +1,143 @@
+<section class="interviews p-4">
+  <page-header
+    eyebrow="Recruiting"
+    title="Interviews"
+    subtitle="Manage scheduled interviews, interviewers, and candidate sessions."
+    btn="Schedule Interview"
+    actionVerb="Schedule"
+    link="/interviews/schedule"
+  />
+
+  <div class="interviews__summary mt-3">
+    <div class="row g-3">
+      @for (card of summaryCard(); track card.key) {
+      <div class="col-12 col-sm-6 col-xl-3">
+        <summary-card
+          [title]="card.title"
+          [count]="card.count"
+          [icon]="card.icon"
+          [featured]="card.featured"
+        />
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="interviews__filter-panel mt-4">
+    <div class="interviews__filters row align-items-center g-2">
+      <div class="col-12 col-md-6 col-xl-3">
+        <input
+          #searchInput
+          type="search"
+          class="form-control interviews__search"
+          placeholder="Search candidate or role..."
+          [value]="searchTerm()"
+          (input)="searchTerm.set(searchInput.value); currentPage.set(1)"
+        />
+      </div>
+
+      <div class="col-12 col-md-6 col-xl">
+        <select
+          #jobSelect
+          class="form-select interviews__select"
+          [value]="selectedJob()"
+          (change)="selectedJob.set(jobSelect.value); currentPage.set(1)"
+        >
+          <option value="all">All Job Postings</option>
+
+          @for (job of availableJobs; track job.id) {
+          <option [value]="job.id">{{ job.title }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-12 col-md-6 col-xl">
+        <select
+          #interviewerSelect
+          class="form-select interviews__select"
+          [value]="selectedInterviewer()"
+          (change)="selectedInterviewer.set(interviewerSelect.value); currentPage.set(1)"
+        >
+          <option value="all">All Interviewers Postings</option>
+
+          @for (interviewer of availableInterviewers; track interviewer) {
+          <option [value]="interviewer">{{ interviewer}}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-12 col-md-6 col-xl">
+        <select
+          #interviewType
+          class="form-select interviews__select"
+          [value]="selectedType()"
+          (change)="selectedType.set(interviewType.value); currentPage.set(1)"
+        >
+          <option value="all">All Interview Types</option>
+
+          @for (type of interviewTypes; track type) {
+          <option [value]="type">{{ type }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-12 col-md-6 col-xl">
+        <select
+          #statusSelect
+          class="form-select interviews__select"
+          [value]="selectedStatus()"
+          (change)="selectedStatus.set(statusSelect.value); currentPage.set(1)"
+        >
+          <option value="all">All Statuses</option>
+
+          @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-12 col-xl-auto">
+        <div class="interviews__view-switch d-flex align-items-center gap-2">
+          <button
+            type="button"
+            class="interviews__view-btn btn"
+            [class.interviews__view-btn--active]="activeView() === 'calendar'"
+            (click)="activeView.set('calendar')"
+          >
+            Calendar
+          </button>
+
+          <button
+            type="button"
+            class="interviews__view-btn btn"
+            [class.interviews__view-btn--active]="activeView() === 'list'"
+            (click)="activeView.set('list')"
+          >
+            List
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="interviews__content mt-4">
+    @if (activeView() === "calendar") {
+    <div class="interviews__calendar-layout">
+      <interview-calendar
+        [selectedDate]="selectedDate()"
+        [interviews]="filteredInterviews()"
+        (dateSelected)="selectedDate.set($event)"
+      />
+
+      <daily-interviews
+        [selectedDate]="selectedDate()"
+        [interviews]="selectedDayItems()"
+      />
+    </div>
+    } @else {
+    <div class="interviews__list-layout">
+      <!-- InterviewList + Pagination -->
+    </div>
+    }
+  </div>
+</section>

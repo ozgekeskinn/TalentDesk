@@ -1,0 +1,57 @@
+<section class="daily-interviews">
+  <header class="daily-interviews__header">
+    <h2>{{ selectedDate() | date: "EEEE, MMM d, y" }}</h2>
+  </header>
+
+  <div class="daily-interviews__content">
+    @if (interviews().length === 0) {
+    <p>No interviews scheduled for this day.</p>
+    } @else { @for (interview of interviews(); track interview.id) {
+    <article class="daily-interviews__row">
+      <div class="daily-interviews__time d-flex flex-column gap-2">
+        <span class="daily-interviews__start-time">
+          {{ interview.scheduledAt | date: "HH:mm" }}
+        </span>
+
+        <span class="daily-interviews__duration">
+          {{ interview.durationMinutes }} min
+        </span>
+      </div>
+
+      <div
+        class="daily-interviews__candidate-info d-flex align-items-center gap-3"
+      >
+        <span
+          class="daily-interviews__avatar d-flex align-items-center justify-content-center"
+        >
+          {{ getInitials(interview.candidateName) }}
+        </span>
+
+        <div class="daily-interviews__candidate">
+          <h3>{{ interview.candidateName }}</h3>
+          <p>{{ interview.jobTitle }}</p>
+        </div>
+      </div>
+
+      <div class="daily-interviews__interviewer">
+        {{ interview.interviewerName }}
+      </div>
+
+      <div class="daily-interviews__details">
+        <span
+          [class]="'daily-interviews__status daily-interviews__status--' + interview.status"
+        >
+          @switch (interview.status) { @case ("scheduled") { Scheduled } @case
+          ("in_progress") { In Progress } @case ("completed") { Completed }
+          @case ("cancelled") { Cancelled } }
+        </span>
+
+        <span class="daily-interviews__mode">
+          @switch (interview.mode) { @case ("video") { Video } @case ("phone") {
+          Phone } @case ("in_person") { On-site } }
+        </span>
+      </div>
+    </article>
+    } }
+  </div>
+</section>
