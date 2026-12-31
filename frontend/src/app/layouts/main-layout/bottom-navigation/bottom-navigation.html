@@ -7,7 +7,7 @@
           class="sidebar__link"
           [routerLink]="nav.route"
           routerLinkActive="sidebar__link-active"
-          [routerLinkActiveOptions]="{ exact: true }"
+          [routerLinkActiveOptions]="{ exact: false }"
         >
           <svg [lucideIcon]="nav.icon"></svg>
           <span class="sidebar__label">{{nav.title}}</span>
