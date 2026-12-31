@@ -1,0 +1,30 @@
+<div
+  class="page-header d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3"
+>
+  <div class="page-header__heading">
+    <span class="page-header__eyebrow">{{ eyebrow() }}</span>
+
+    <h1 class="page-header__title">{{ title() }}</h1>
+
+    <p class="page-header__subtitle">{{ subtitle() }}</p>
+  </div>
+
+  <div class="page-header__actions">
+    <button
+      type="button"
+      class="btn page-header__btn page-header__btn--outline m-2"
+    >
+      <svg [lucideIcon]="downloadIcon" aria-hidden="true"></svg>
+      Export
+    </button>
+
+    <button
+      type="button"
+      class="btn page-header__btn page-header__btn--primary"
+      [routerLink]="link()"
+    >
+      <svg [lucideIcon]="plusIcon" aria-hidden="true"></svg>
+      {{btn()}}
+    </button>
+  </div>
+</div>

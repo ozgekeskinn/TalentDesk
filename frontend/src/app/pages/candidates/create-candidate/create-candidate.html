@@ -1,0 +1,33 @@
+<section class="create-candidate p-4">
+  <header class="create-candidate__header">
+    <div class="create-candidate__heading">
+      <span class="create-candidate__icon">
+        <svg [lucideIcon]="createIcon" aria-hidden="true"></svg>
+      </span>
+
+      <div>
+        <h1 class="create-candidate__title">Create Candidate</h1>
+
+        <p class="create-candidate__subtitle">
+          Add a profile to your talent pool or link it to an open role.
+        </p>
+      </div>
+    </div>
+
+    <button type="button" class="create-candidate__back" (click)="onCancel()">
+      <svg [lucideIcon]="backIcon" aria-hidden="true"></svg>
+      Back to Candidates
+    </button>
+  </header>
+
+  @if (formValidated()) {
+  <div class="alert alert-info" role="status">
+    Form validated. Candidate has not been saved yet.
+  </div>
+  }
+
+  <candidate-form
+    (candidateCreated)="onCandidateCreated($event)"
+    (cancelled)="onCancel()"
+  />
+</section>

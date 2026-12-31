@@ -1,0 +1,329 @@
+.candidate-listings {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+
+  &__filters,
+  &__directory {
+    min-width: 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  &__filters {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+
+    &-header {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+
+  &__filter-checkbox {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary);
+  }
+
+  &__filters-title {
+    color: var(--color-primary);
+    font-size: 25px;
+    font-weight: var(--font-bold);
+  }
+
+  &__toolbar,
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 24px;
+  }
+
+  &__tabs {
+    min-width: 0;
+  }
+
+  &__tab {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+
+    svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    &--active {
+      background: #34101c;
+      color: white;
+    }
+  }
+
+  &__tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #f3e8ec;
+    color: #7a2a3e;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  &__view-icon {
+    display: inline-flex;
+    padding: 9px;
+    border-radius: 10px;
+    background: #f3e8ec;
+    color: #7a2a3e;
+  }
+
+  &__sort-btn {
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  &__controls svg,
+  &__pagination svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  &__footer {
+    border-top: 1px solid var(--color-border);
+  }
+
+  &__pagination-info {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+  }
+
+  &__page-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-primary);
+    cursor: pointer;
+
+    &--active {
+      background: #34101c;
+      color: white;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+
+  &__clear-btn {
+    background: none;
+    border: none;
+    color: var(--color-accent);
+    font-weight: var(--font-semibold);
+  }
+
+  &__filter-title {
+    color: var(--color-primary);
+    font-size: 15px;
+    font-weight: var(--font-bold);
+  }
+
+  &__filter-group {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__filter-group-location {
+    padding: var(--space-3) var(--space-3) 0 var(--space-3);
+  }
+
+  &__filters-icon {
+    width: 21px;
+    height: 21px;
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  &__filter-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover .candidate-listings__filter-title,
+    &:hover .candidate-listings__filter-chevron {
+      color: var(--color-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 4px;
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  &__filter-chevron {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+  }
+
+  &__filter-group:last-child {
+    border-bottom: none;
+  }
+
+  &__filter-option {
+    cursor: pointer;
+  }
+
+  &__filter-checkbox {
+    accent-color: var(--color-accent);
+  }
+
+  &__filter-select {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 var(--space-3);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+  }
+
+  &__directory {
+    overflow: hidden;
+  }
+
+  &__table-wrapper {
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  &__row > td {
+    background-color: var(--color-surface);
+    cursor: pointer;
+    transition: background-color var(--transition-normal) var(--ease-smooth);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &__row:hover > td {
+      background-color: var(--color-hover);
+    }
+  }
+
+  &__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  &__skills-options {
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 8px;
+
+    label {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+    }
+  }
+
+  &__stage {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: capitalize;
+    white-space: nowrap;
+
+    &--applied {
+      background-color: #e8f2fb;
+      color: #32658b;
+    }
+
+    &--screening {
+      background-color: #fff3dd;
+      color: #946116;
+    }
+
+    &--interview {
+      background-color: #f2e7fa;
+      color: #773c9e;
+    }
+
+    &--offer {
+      background-color: #fff0e5;
+      color: #a55824;
+    }
+
+    &--hired {
+      background-color: #e7f5eb;
+      color: #286b43;
+    }
+
+    &--rejected {
+      background-color: #fae9ec;
+      color: #963f50;
+    }
+
+    &--withdrawn {
+      background-color: #f0eeee;
+      color: #6e6266;
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .candidate-listings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

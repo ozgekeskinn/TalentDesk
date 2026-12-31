@@ -1,0 +1,30 @@
+<section class="candidates p-4">
+  <page-header
+    eyebrow="Talent Management"
+    title="Candidates"
+    subtitle="Manage your talent pipeline and track candidate progress."
+    link="/candidates/create"
+    btn="Add Candidate"
+  />
+
+  <div class="row g-3 mt-3">
+    @for(card of summaryCards(); track card.key) {
+    <div class="col-12 col-sm-6 col-xl-3">
+      <summary-card
+        [title]="card.title"
+        [count]="card.count"
+        [icon]="card.icon"
+        [featured]="card.featured"
+      />
+    </div>
+    }
+  </div>
+
+  <div class="candidates-lists">
+    <candidate-listings
+      [candidates]="candidates()"
+      [applications]="applications()"
+      [currentRecruiterId]="currentRecruiterId()"
+    />
+  </div>
+</section>

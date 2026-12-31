@@ -1,0 +1,297 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.candidate-form {
+  &__card {
+    padding: var(--space-6);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    height: 100%;
+  }
+
+  &__title {
+    color: var(--color-text-primary);
+    font-size: 20px;
+    font-weight: var(--font-semibold);
+    margin: 0;
+  }
+  &__skills-section {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  &__skill-input {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    .form-control {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  &__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  &__skill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+
+    background-color: var(--color-primary-light);
+    color: var(--color-accent);
+
+    font-size: 13px;
+    font-weight: var(--font-medium);
+  }
+
+  &__remove-skill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  &__add-skill {
+    flex-shrink: 0;
+    min-height: 42px;
+    padding: var(--space-2) var(--space-3);
+
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: var(--font-semibold);
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-primary-light);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  &__add-skill,
+  &__submit,
+  &__remove-skill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+  }
+
+  &__remove-skill svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &__field {
+    margin-top: var(--space-4);
+  }
+
+  &__optional {
+    margin-left: var(--space-1);
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    font-weight: var(--font-normal);
+  }
+
+  &__info {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+
+    margin-top: var(--space-6);
+    padding: var(--space-4);
+
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    border-radius: var(--radius-md);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--color-accent);
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .form-label {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    font-weight: var(--font-medium);
+  }
+
+  .form-control,
+  .form-select {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: 14px;
+
+    &:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--color-primary-light);
+    }
+
+    &.is-invalid {
+      border-color: var(--color-stage-rejected-text);
+    }
+  }
+
+  .form-select {
+    padding-right: 36px;
+  }
+
+  .invalid-feedback {
+    font-size: 12px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  &__required-note {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+  }
+
+  &__buttons {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  &__cancel,
+  &__submit {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: var(--font-semibold);
+
+    transition:
+      background-color var(--transition-normal) var(--ease-smooth),
+      border-color var(--transition-normal) var(--ease-smooth);
+  }
+
+  &__cancel {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+
+    &:hover {
+      background-color: var(--color-surface-muted);
+      border-color: var(--color-border-hover);
+    }
+  }
+
+  &__submit {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border: 1px solid var(--color-primary);
+
+    &:hover {
+      background-color: var(--color-primary-hover);
+    }
+  }
+
+  &__section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  &__section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background-color: var(--color-primary-light);
+    color: var(--color-accent);
+    border-radius: var(--radius-md);
+
+    svg {
+      width: 23px;
+      height: 23px;
+      stroke-width: 1.8;
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .candidate-form {
+    &__card {
+      padding: var(--space-4);
+    }
+
+    &__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__buttons {
+      width: 100%;
+
+      button {
+        flex: 1;
+      }
+    }
+  }
+}
