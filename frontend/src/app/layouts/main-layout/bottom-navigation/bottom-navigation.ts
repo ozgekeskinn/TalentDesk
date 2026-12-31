@@ -43,7 +43,7 @@ export class BottomNavigation {
     },
     {
       title: "Hiring Pipeline",
-      route: "/pipeline",
+      route: "/hiring-pipeline",
       icon: LucideColumns3,
     },
     {

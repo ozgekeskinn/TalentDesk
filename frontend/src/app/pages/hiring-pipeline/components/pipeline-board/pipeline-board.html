@@ -1,0 +1,90 @@
+<div class="pipeline-board" cdkDropListGroup>
+  @for (column of columns; track column.stage) {
+  <section
+    class="pipeline-board__column"
+    [class]="'pipeline-board__column--' + column.stage"
+  >
+    <div
+      class="pipeline-board__column-header d-flex align-items-center justify-content-between px-2 py-3"
+    >
+      <div class="d-flex align-items-center gap-2">
+        <svg
+          [lucideIcon]="stageIcons[column.stage]"
+          class="pipeline-board__stage-icon"
+          aria-hidden="true"
+        ></svg>
+
+        <h3 class="m-0">{{ column.title }}</h3>
+      </div>
+
+      <span class="pipeline-board__count">
+        {{ groupedApplications()[column.stage].length }}
+      </span>
+    </div>
+
+    <div
+      class="pipeline-board__drop-list"
+      cdkDropList
+      [cdkDropListData]="groupedApplications()[column.stage]"
+      (cdkDropListDropped)="onDrop($event, column.stage)"
+    >
+      @for ( application of groupedApplications()[column.stage]; track
+      application.id ) {
+      <article class="pipeline-board__card" cdkDrag [cdkDragData]="application">
+        <div class="pipeline-board__card-header px-2 pt-3">
+          <svg
+            [lucideIcon]="gripIcon"
+            class="pipeline-board__grip-icon"
+            aria-hidden="true"
+          ></svg>
+
+          <div class="pipeline-board__candidate">
+            <div class="pipeline-board__avatar">
+              {{ getInitials( candidateNames().get(application.candidateId) ??
+              "Unknown Candidate" ) }}
+            </div>
+
+            <div class="pipeline-board__candidate-info">
+              <strong>
+                {{ candidateNames().get(application.candidateId) ?? "Unknown
+                Candidate" }}
+              </strong>
+
+              <span>
+                {{ jobTitles().get(application.jobId) ?? "Unknown Position" }}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="pipeline-board__more-btn"
+            aria-label="Application actions (coming soon)"
+            title="Application actions coming soon"
+            disabled
+          >
+            <svg [lucideIcon]="ellipsisIcon" aria-hidden="true"></svg>
+          </button>
+        </div>
+
+        <div class="pipeline-board__card-footer">
+          <span class="pipeline-board__meta">
+            <svg [lucideIcon]="briefcaseIcon" aria-hidden="true"></svg>
+
+            {{ jobCodes().get(application.jobId) ?? "—" }}
+          </span>
+
+          <span class="pipeline-board__meta">
+            <svg [lucideIcon]="calendarIcon" aria-hidden="true"></svg>
+
+            {{ application.updatedAt | date: "MMM d" }}
+          </span>
+        </div>
+      </article>
+      } @empty {
+      <p class="pipeline-board__empty">Drop applications here</p>
+      }
+    </div>
+  </section>
+  }
+</div>

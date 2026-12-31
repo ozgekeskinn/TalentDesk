@@ -1,4 +1,5 @@
 import { Component, computed, input, output, signal } from "@angular/core";
+import { DatePipe } from "@angular/common";
 
 import { JobActionsMenu } from "../job-actions-menu/job-actions-menu";
 
@@ -7,13 +8,18 @@ import type { JobStatus } from "../../models/job-status.type";
 import type { JobSort } from "../../models/job-sort.type";
 import type { JobActionEvent } from "../../models/job-action-event.model";
 
-import { DatePipe } from "@angular/common";
 import { JobStatusLabelPipe } from "../../pipes/job-status-label-pipe";
+import {
+  LucideChevronDown,
+  LucideChevronUp,
+  LucideDynamicIcon,
+  LucideSlidersHorizontal,
+} from "@lucide/angular";
 
 type JobTab = JobStatus | "all";
 
 @Component({
-  imports: [DatePipe, JobStatusLabelPipe, JobActionsMenu],
+  imports: [DatePipe, JobStatusLabelPipe, JobActionsMenu, LucideDynamicIcon],
   selector: "job-listings",
   styleUrl: "./job-listings.scss",
   templateUrl: "./job-listings.html",
@@ -28,16 +34,23 @@ export class JobListings {
   readonly currentPage = signal<number>(1);
   readonly pageSize: number = 7;
 
-  readonly isFilterOpen = signal<boolean>(false);
   readonly selectedDepartment = signal<string>("all");
   readonly selectedWorkModel = signal<string>("all");
-
-  readonly draftDepartment = signal<string>("all");
-  readonly draftWorkModel = signal<string>("all");
 
   readonly selectedSort = signal<JobSort>("newest");
 
   readonly openMenuJobId = signal<JobListing["id"] | null>(null);
+
+  readonly isDepartmentOpen = signal<boolean>(true);
+  readonly isWorkModelOpen = signal<boolean>(false);
+  readonly isEmploymentTypeOpen = signal<boolean>(false);
+  readonly selectedEmploymentType = signal<
+    JobListing["employmentType"] | "all"
+  >("all");
+
+  readonly filtersIcon = LucideSlidersHorizontal;
+  readonly chevronDownIcon = LucideChevronDown;
+  readonly chevronUpIcon = LucideChevronUp;
 
   readonly tabs: { label: string; value: JobTab }[] = [
     { label: "All postings", value: "all" },
@@ -63,6 +76,8 @@ export class JobListings {
     const department = this.selectedDepartment();
     const work = this.selectedWorkModel();
 
+    const employmentType = this.selectedEmploymentType();
+
     return this.jobs().filter((job) => {
       const matchedStatus = status === "all" || job.status === status;
 
@@ -73,7 +88,16 @@ export class JobListings {
 
       const matchedWork = work === "all" || job.workModel === work;
 
-      return matchedStatus && matchedSearch && matchedDepartment && matchedWork;
+      const matchedEmploymentType =
+        employmentType === "all" || job.employmentType === employmentType;
+
+      return (
+        matchedStatus &&
+        matchedSearch &&
+        matchedDepartment &&
+        matchedWork &&
+        matchedEmploymentType
+      );
     });
   });
 
@@ -128,7 +152,7 @@ export class JobListings {
   });
 
   readonly totalPages = computed(() => {
-    return Math.ceil(this.filteredJobs().length / this.pageSize);
+    return Math.max(1, Math.ceil(this.filteredJobs().length / this.pageSize));
   });
 
   readonly paginatedJobs = computed(() => {
@@ -142,26 +166,37 @@ export class JobListings {
     Array.from({ length: this.totalPages() }, (_, index) => index + 1),
   );
 
-  openFilters() {
-    if (!this.isFilterOpen()) {
-      this.draftDepartment.set(this.selectedDepartment());
-      this.draftWorkModel.set(this.selectedWorkModel());
-      this.isFilterOpen.set(true);
-    } else {
-      this.isFilterOpen.set(false);
-    }
+  changeDepartment(department: string): void {
+    this.selectedDepartment.set(department);
+    this.currentPage.set(1);
   }
 
-  applyFilters() {
-    this.selectedDepartment.set(this.draftDepartment());
-    this.selectedWorkModel.set(this.draftWorkModel());
+  changeWorkModel(workModel: string): void {
+    this.selectedWorkModel.set(workModel);
     this.currentPage.set(1);
-    this.isFilterOpen.set(false);
+  }
+
+  changeEmploymentType(value: string): void {
+    if (value === "all") {
+      this.selectedEmploymentType.set("all");
+    } else {
+      const matchingJob = this.jobs().find(
+        (job) => job.employmentType === value,
+      );
+
+      if (!matchingJob) return;
+
+      this.selectedEmploymentType.set(matchingJob.employmentType);
+    }
+
+    this.currentPage.set(1);
   }
 
   clearFilters() {
-    this.draftDepartment.set("all");
-    this.draftWorkModel.set("all");
+    this.selectedDepartment.set("all");
+    this.selectedWorkModel.set("all");
+    this.selectedEmploymentType.set("all");
+    this.currentPage.set(1);
   }
 
   changeSort(sort: JobSort): void {

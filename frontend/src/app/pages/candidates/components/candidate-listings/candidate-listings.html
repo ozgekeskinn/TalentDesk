@@ -1,0 +1,354 @@
+<section class="candidate-listings">
+  <aside class="candidate-listings__filters m-2">
+    <div class="candidate-listings__filters-header">
+      <svg
+        [lucideIcon]="filtersIcon"
+        class="candidate-listings__filters-icon"
+        aria-hidden="true"
+      ></svg>
+      <h2 class="candidate-listings__filters-title mb-0">Filters</h2>
+
+      <button
+        type="button"
+        class="candidate-listings__clear-btn"
+        (click)="clearFilters()"
+      >
+        Clear all
+      </button>
+    </div>
+
+    <div class="candidate-listings__filter-groups">
+      <div class="candidate-listings__filter-group">
+        <h3 class="candidate-listings__filter-title mb-0">
+          <button
+            type="button"
+            class="candidate-listings__filter-toggle"
+            [attr.aria-expanded]="isStageOpen()"
+            aria-controls="stage-filter-options"
+            (click)="isStageOpen.set(!isStageOpen())"
+          >
+            <span class="candidate-listings__filter-title">
+              Application Stage
+            </span>
+
+            <svg
+              [lucideIcon]="isStageOpen() ? chevronUpIcon : chevronDownIcon"
+              class="candidate-listings__filter-chevron"
+              aria-hidden="true"
+            ></svg>
+          </button>
+        </h3>
+
+        @if(isStageOpen()){
+        <div
+          id="stage-filter-options"
+          class="candidate-listings__filter-options d-flex flex-column gap-3 mt-3"
+        >
+          @for(stage of applicationStages; track stage){
+          <label
+            class="candidate-listings__filter-option d-flex align-items-center gap-2"
+          >
+            <input
+              #stageCheckbox
+              type="checkbox"
+              class="candidate-listings__filter-checkbox"
+              [checked]="selectedStages().has(stage)"
+              (change)="toggleStage(stage, stageCheckbox.checked)"
+            />
+            <span>{{stage | titlecase}}</span>
+          </label>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="candidate-listings__filter-group">
+        <h3 class="candidate-listings__filter-title mb-0">
+          <button
+            type="button"
+            class="candidate-listings__filter-toggle"
+            [attr.aria-expanded]="isJobPositionOpen()"
+            aria-controls="position-filter-options"
+            (click)="isJobPositionOpen.set(!isJobPositionOpen())"
+          >
+            <span class="candidate-listings__filter-title"> Job Position </span>
+
+            <svg
+              [lucideIcon]="isJobPositionOpen() ? chevronUpIcon : chevronDownIcon"
+              class="candidate-listings__filter-chevron"
+              aria-hidden="true"
+            ></svg>
+          </button>
+        </h3>
+
+        @if(isJobPositionOpen()){
+        <div id="position-filter-options" class="mt-3">
+          <select
+            #positionSelect
+            class="candidate-listings__filter-select"
+            [value]="selectedJobPosition()"
+            (change)="selectedJobPosition.set(positionSelect.value)"
+          >
+            <option value="">All Positions</option>
+
+            @for (position of jobPositions(); track position) {
+            <option [value]="position">{{ position }}</option>
+            }
+          </select>
+        </div>
+        }
+      </div>
+
+      <div class="candidate-listings__filter-group">
+        <h3 class="candidate-listings__filter-title mb-0">
+          <button
+            type="button"
+            class="candidate-listings__filter-toggle"
+            [attr.aria-expanded]="isSkillsOpen()"
+            aria-controls="skills-filter-options"
+            (click)="isSkillsOpen.set(!isSkillsOpen())"
+          >
+            <span class="candidate-listings__filter-title"> Skills </span>
+
+            <svg
+              [lucideIcon]="isSkillsOpen() ? chevronUpIcon : chevronDownIcon"
+              class="candidate-listings__filter-chevron"
+              aria-hidden="true"
+            ></svg>
+          </button>
+        </h3>
+
+        @if (isSkillsOpen()) {
+        <div
+          id="skills-filter-options"
+          class="candidate-listings__skills-options d-flex flex-column gap-3 mt-3"
+        >
+          @for (skill of availableSkills(); track skill) {
+          <label class="d-flex align-items-center gap-2">
+            <input
+              #skillCheckbox
+              type="checkbox"
+              class="candidate-listings__filter-checkbox"
+              [checked]="selectedSkills().has(skill)"
+              (change)="toggleSkill(skill, skillCheckbox.checked)"
+            />{{ skill }}
+          </label>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="candidate-listings__filter-group-location">
+        <h3 class="candidate-listings__filter-title mb-0">
+          <button
+            type="button"
+            class="candidate-listings__filter-toggle"
+            [attr.aria-expanded]="isLocationOpen()"
+            aria-controls="location-filter-options"
+            (click)="isLocationOpen.set(!isLocationOpen())"
+          >
+            <span class="candidate-listings__filter-title"> Location </span>
+
+            <svg
+              [lucideIcon]="isLocationOpen() ? chevronUpIcon : chevronDownIcon"
+              class="candidate-listings__filter-chevron"
+              aria-hidden="true"
+            ></svg>
+          </button>
+        </h3>
+
+        @if (isLocationOpen()) {
+        <div
+          id="location-filter-options"
+          class="candidate-listings__location-filter-options mt-3"
+        >
+          <select
+            #locationSelect
+            class="candidate-listings__filter-select"
+            [value]="selectedLocations()"
+            (change)="selectedLocations.set(locationSelect.value)"
+          >
+            <option value="">All Locations</option>
+
+            @for (location of availableLocations(); track location) {
+            <option [value]="location">{{ location }}</option>
+            }
+          </select>
+        </div>
+        }
+      </div>
+    </div>
+  </aside>
+
+  <div class="candidate-listings__directory m-2">
+    <div class="candidate-listings__toolbar">
+      <div
+        class="candidate-listings__tabs d-flex align-items-center gap-2 flex-wrap"
+      >
+        <button
+          type="button"
+          class="candidate-listings__tab d-flex align-items-center gap-2"
+          [class.candidate-listings__tab--active]="activeTab() === 'all'"
+          (click)="activeTab.set('all'); currentPage.set(1)"
+        >
+          All Candidates
+          <span class="candidate-listings__tab-count">
+            {{ candidates().length }}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="candidate-listings__tab"
+          [class.candidate-listings__tab--active]="activeTab() === 'mine'"
+          (click)="activeTab.set('mine'); currentPage.set(1)"
+        >
+          <svg [lucideIcon]="myCandidates" aria-hidden="true"></svg>
+          My Candidates
+          <span class="candidate-listings__tab-count">
+            {{ myCandidatesCount() }}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="candidate-listings__tab"
+          [class.candidate-listings__tab--active]="activeTab() === 'favorites'"
+          (click)="activeTab.set('favorites'); currentPage.set(1)"
+        >
+          <svg [lucideIcon]="favorites" aria-hidden="true"></svg>
+          Favorites
+          <span class="candidate-listings__tab-count">
+            {{ favoritesCount() }}
+          </span>
+        </button>
+      </div>
+
+      <div class="candidate-listings__controls d-flex align-items-center gap-3">
+        <span class="candidate-listings__view-icon" title="List view">
+          <svg [lucideIcon]="list" aria-hidden="true"></svg>
+        </span>
+
+        <!-- SORT -->
+        <button
+          type="button"
+          class="candidate-listings__sort-btn d-flex align-items-center gap-2"
+          (click)="sortDirection.set(sortDirection() === 'desc' ? 'asc' : 'desc'); currentPage.set(1)"
+        >
+          <svg [lucideIcon]="sortIcon" aria-hidden="true"></svg>
+
+          {{ sortDirection() === 'desc' ? 'Newest First' : 'Oldest First' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="candidate-listings__table-wrapper p-2">
+      <table class="candidate-listings__table table align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Candidate</th>
+            <th scope="col">Applied Position</th>
+            <th scope="col">Skills</th>
+            <th scope="col">Stage</th>
+            <th scope="col">Last Updated</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for(candidate of paginatedCandidates(); track candidate.id) {
+          <tr class="candidate-listings__row">
+            <td><input type="checkbox" /></td>
+            <td>
+              <div class="candidate-listings__table-name">
+                {{candidate.fullName}}
+              </div>
+              <div class="candidate-listings__table-email">
+                {{candidate.email}}
+              </div>
+            </td>
+            <td>{{candidate.jobTitle}}</td>
+
+            <td>
+              <div class="candidate-listings__skills">
+                @for (skill of candidate.skills.slice(0, 3); track skill) {
+                <span class="candidate-listings__skill-badge">
+                  {{ skill }}
+                </span>
+                } @if (candidate.skills.length > 3) {
+                <span class="candidate-listings__skill-badge">
+                  +{{ candidate.skills.length - 3 }}
+                </span>
+                }
+              </div>
+            </td>
+
+            <td>
+              @if (candidate.stage) {
+              <span
+                class="candidate-listings__stage"
+                [class]="'candidate-listings__stage--' + candidate.stage"
+              >
+                {{ candidate.stage }}
+              </span>
+              } @else {
+              <span>—</span>
+              }
+            </td>
+
+            <td>{{candidate.updatedAt | date: "MMM d, y"}}</td>
+            <td></td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="candidate-listings__footer">
+      <p class="candidate-listings__pagination-info mb-0">
+        Showing {{ filteredCandidates().length === 0 ? 0 : (effectivePage() - 1)
+        * pageSize + 1 }} – {{ (effectivePage() - 1) * pageSize +
+        paginatedCandidates().length }} of {{ filteredCandidates().length }}
+        candidates
+      </p>
+
+      <nav
+        class="candidate-listings__pagination d-flex align-items-center gap-2"
+        aria-label="Candidate pagination"
+      >
+        <button
+          type="button"
+          class="candidate-listings__page-btn"
+          [disabled]="effectivePage() === 1"
+          (click)="currentPage.set(effectivePage() - 1)"
+          aria-label="Previous page"
+        >
+          <svg [lucideIcon]="chevronLeftIcon" aria-hidden="true"></svg>
+        </button>
+
+        @for (page of pageNumbers(); track page) {
+        <button
+          type="button"
+          class="candidate-listings__page-btn"
+          [class.candidate-listings__page-btn--active]="effectivePage() === page"
+          [attr.aria-current]="effectivePage() === page ? 'page' : null"
+          (click)="currentPage.set(page)"
+        >
+          {{ page }}
+        </button>
+        }
+
+        <button
+          type="button"
+          class="candidate-listings__page-btn"
+          [disabled]="effectivePage() === totalPages()"
+          (click)="currentPage.set(effectivePage() + 1)"
+          aria-label="Next page"
+        >
+          <svg [lucideIcon]="chevronRightIcon" aria-hidden="true"></svg>
+        </button>
+      </nav>
+    </div>
+  </div>
+</section>

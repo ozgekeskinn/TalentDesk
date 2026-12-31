@@ -3,11 +3,11 @@ import { LucideDynamicIcon, LucideIcon } from "@lucide/angular";
 
 @Component({
   imports: [LucideDynamicIcon],
-  selector: "job-summary-card",
-  styleUrl: "./job-summary-card.scss",
-  templateUrl: "./job-summary-card.html",
+  selector: "summary-card",
+  styleUrl: "./summary-card.scss",
+  templateUrl: "./summary-card.html",
 })
-export class JobSummaryCard {
+export class SummaryCard {
   readonly title = input.required<string>();
   readonly count = input.required<number>();
   readonly icon = input.required<LucideIcon>();

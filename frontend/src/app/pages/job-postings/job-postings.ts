@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from "@angular/core";
 import { Router } from "@angular/router";
 
-import { JobSummaryCard } from "./components/job-summary-card/job-summary-card";
+import { SummaryCard } from "../../shared/components/summary-card/summary-card";
 import { JobListings } from "./components/job-listings/job-listings";
 
 import type { JobListing } from "./models/job-listing.model";
@@ -20,8 +20,10 @@ import {
 } from "@lucide/angular";
 import { RouterLink } from "@angular/router";
 
+import { PageHeader } from "../../shared/components/page-header/page-header";
+
 @Component({
-  imports: [JobSummaryCard, LucideDynamicIcon, JobListings, RouterLink],
+  imports: [SummaryCard, JobListings, PageHeader],
   selector: "job-postings",
   styleUrl: "./job-postings.scss",
   templateUrl: "./job-postings.html",

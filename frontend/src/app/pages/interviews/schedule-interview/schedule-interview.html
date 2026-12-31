@@ -1,0 +1,33 @@
+<section class="schedule-interview">
+  <header class="schedule-interview__header">
+    <div class="schedule-interview__heading">
+      <span class="schedule-interview__icon">
+        <svg [lucideIcon]="createIcon" aria-hidden="true"></svg>
+      </span>
+
+      <div>
+        <h1 class="schedule-interview__title">Schedule Interview</h1>
+
+        <p class="schedule-interview__subtitle">
+          Schedule a new interview for a candidate.
+        </p>
+      </div>
+    </div>
+
+    <button type="button" class="schedule-interview__back" (click)="onCancel()">
+      <svg [lucideIcon]="backIcon" aria-hidden="true"></svg>
+      Back to Interviews
+    </button>
+  </header>
+
+  @if (formValidated()) {
+  <div class="alert alert-info" role="status">
+    Form validated. Interview has not been saved yet.
+  </div>
+  }
+
+  <interview-form
+    (scheduled)="onInterviewScheduled($event)"
+    (cancelled)="onCancel()"
+  />
+</section>

@@ -1,0 +1,253 @@
+<form
+  class="candidate-form"
+  [formGroup]="candidateForm"
+  (ngSubmit)="submit()"
+  novalidate
+>
+  <div class="row g-3">
+    <div class="col-12 col-lg-7">
+      <section class="candidate-form__card">
+        <div class="candidate-form__section-header">
+          <span class="candidate-form__section-icon">
+            <svg [lucideIcon]="personalIcon" aria-hidden="true"></svg>
+          </span>
+
+          <h2 class="candidate-form__title">Personal Information</h2>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="fullName" class="form-label">
+              Full Name <span class="text-danger">*</span>
+            </label>
+
+            <input
+              id="fullName"
+              type="text"
+              class="form-control"
+              placeholder="Enter full name"
+              formControlName="fullName"
+              [class.is-invalid]="
+                candidateForm.controls.fullName.invalid &&
+                candidateForm.controls.fullName.touched
+              "
+            />
+
+            @if ( candidateForm.controls.fullName.invalid &&
+            candidateForm.controls.fullName.touched ) {
+            <div class="invalid-feedback">
+              @if (candidateForm.controls.fullName.hasError("required")) { Full
+              name is required. } @else if
+              (candidateForm.controls.fullName.hasError("minlength")) { Full
+              name must be at least 2 characters. } @else if
+              (candidateForm.controls.fullName.hasError("maxlength")) { Full
+              name cannot exceed 120 characters. }
+            </div>
+            }
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="email" class="form-label">
+              Email Address <span class="text-danger">*</span>
+            </label>
+
+            <input
+              id="email"
+              type="email"
+              class="form-control"
+              placeholder="name@example.com"
+              formControlName="email"
+              [class.is-invalid]="
+                candidateForm.controls.email.invalid &&
+                candidateForm.controls.email.touched
+              "
+            />
+
+            @if ( candidateForm.controls.email.invalid &&
+            candidateForm.controls.email.touched ) {
+            <div class="invalid-feedback">
+              @if (candidateForm.controls.email.hasError("required")) { Email is
+              required. } @else if
+              (candidateForm.controls.email.hasError("email")) { Enter a valid
+              email address. } @else if
+              (candidateForm.controls.email.hasError("maxlength")) { Email
+              cannot exceed 254 characters. }
+            </div>
+            }
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="phone" class="form-label">Phone Number</label>
+
+            <input
+              id="phone"
+              type="tel"
+              class="form-control"
+              placeholder="+90 5XX XXX XX XX"
+              formControlName="phone"
+              [class.is-invalid]="
+                candidateForm.controls.phone.invalid &&
+                candidateForm.controls.phone.touched
+              "
+            />
+
+            @if ( candidateForm.controls.phone.invalid &&
+            candidateForm.controls.phone.touched ) {
+            <div class="invalid-feedback">
+              Phone number cannot exceed 30 characters.
+            </div>
+            }
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="location" class="form-label">
+              Location <span class="text-danger">*</span>
+            </label>
+
+            <input
+              id="location"
+              type="text"
+              class="form-control"
+              placeholder="City, country"
+              formControlName="location"
+              [class.is-invalid]="
+                candidateForm.controls.location.invalid &&
+                candidateForm.controls.location.touched
+              "
+            />
+
+            @if ( candidateForm.controls.location.invalid &&
+            candidateForm.controls.location.touched ) {
+            <div class="invalid-feedback">Location is required.</div>
+            }
+          </div>
+        </div>
+
+        <div class="candidate-form__skills-section">
+          <div class="candidate-form__section-header">
+            <span class="candidate-form__section-icon">
+              <svg [lucideIcon]="skillsIcon" aria-hidden="true"></svg>
+            </span>
+
+            <h2 class="candidate-form__title">Skills & Expertise</h2>
+          </div>
+
+          <label for="skillInput" class="form-label">Technical Skills</label>
+
+          <div class="candidate-form__skill-input">
+            <input
+              id="skillInput"
+              type="text"
+              class="form-control"
+              placeholder="Enter a skill"
+              [formControl]="skillInput"
+              (keydown.enter)="$event.preventDefault(); addSkill()"
+            />
+
+            <button
+              type="button"
+              class="candidate-form__add-skill"
+              (click)="addSkill()"
+              [disabled]="skillInput.invalid || !skillInput.value.trim()"
+            >
+              <svg [lucideIcon]="plusIcon" aria-hidden="true"></svg>
+              Add Skill
+            </button>
+          </div>
+
+          @if (candidateForm.controls.skills.length > 0) {
+          <div class="candidate-form__skills">
+            @for ( skill of candidateForm.controls.skills.controls; track skill;
+            let i = $index ) {
+            <span class="candidate-form__skill">
+              {{ skill.value }}
+
+              <button
+                type="button"
+                class="candidate-form__remove-skill"
+                [attr.aria-label]="'Remove ' + skill.value"
+                (click)="removeSkill(i)"
+              >
+                <svg [lucideIcon]="removeIcon" aria-hidden="true"></svg>
+              </button>
+            </span>
+            }
+          </div>
+          }
+        </div>
+      </section>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <section class="candidate-form__card">
+        <div class="candidate-form__section-header">
+          <span class="candidate-form__section-icon">
+            <svg [lucideIcon]="recruitmentIcon" aria-hidden="true"></svg>
+          </span>
+
+          <h2 class="candidate-form__title">Recruitment Details</h2>
+        </div>
+
+        <div class="candidate-form__field">
+          <label for="assignedRecruiterId" class="form-label">
+            Assigned Recruiter
+            <span class="candidate-form__optional">(optional)</span>
+          </label>
+
+          <select
+            id="assignedRecruiterId"
+            class="form-select"
+            formControlName="assignedRecruiterId"
+          >
+            <option [ngValue]="null">Select a recruiter</option>
+
+            @for (recruiter of recruiters; track recruiter.id) {
+            <option [ngValue]="recruiter.id">{{ recruiter.fullName }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="candidate-form__field">
+          <label for="jobId" class="form-label">
+            Job Posting
+            <span class="candidate-form__optional">(optional)</span>
+          </label>
+
+          <select id="jobId" class="form-select" formControlName="jobId">
+            <option [ngValue]="null">Select an open position</option>
+
+            @for (job of availableJobs; track job.id) {
+            <option [ngValue]="job.id">{{ job.title }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="candidate-form__info">
+          <svg [lucideIcon]="infoIcon" aria-hidden="true"></svg>
+
+          <p>
+            Select a job to start an application at the <strong>Applied</strong>
+            stage. Leave it blank to add the candidate to the talent pool.
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="candidate-form__actions">
+    <p class="candidate-form__required-note">
+      <span class="text-danger">*</span> Required fields
+    </p>
+
+    <div class="candidate-form__buttons">
+      <button type="button" class="candidate-form__cancel" (click)="cancel()">
+        Cancel
+      </button>
+
+      <button type="submit" class="candidate-form__submit">
+        <svg [lucideIcon]="plusIcon" aria-hidden="true"></svg>
+        Create Candidate
+      </button>
+    </div>
+  </div>
+</form>

@@ -1,16 +1,63 @@
 <div class="job-listings mt-4">
-  <div class="job-listings__container card">
+  <aside class="job-listings__filters m-2">
     <div class="job-listings__header">
-      <div
-        class="job-listings__heading d-flex align-items-center gap-2 flex-wrap"
+      <svg
+        [lucideIcon]="filtersIcon"
+        class="job-listings__filters-icon"
+        aria-hidden="true"
+      ></svg>
+      <h2 class="job-listings__filters-title mb-0">Filters</h2>
+
+      <button
+        type="button"
+        class="job-listings__clear-btn"
+        (click)="clearFilters()"
       >
-        <h2 class="job-listings__title">Postings Directory</h2>
-        <span class="job-listings__total"
-          >{{jobs().length}} total postings</span
-        >
-      </div>
+        Clear all
+      </button>
     </div>
 
+    <div class="job-listings__filter-groups">
+      <div class="job-listings__filter-group">
+        <button
+          type="button"
+          class="job-listings__filter-toggle"
+          [attr.aria-expanded]="isDepartmentOpen()"
+          aria-controls="department-filter-options"
+          (click)="isDepartmentOpen.set(!isDepartmentOpen())"
+        >
+          <span class="job-listings__filter-title">Department</span>
+
+          <svg
+            [lucideIcon]="isDepartmentOpen() ? chevronUpIcon : chevronDownIcon"
+            aria-hidden="true"
+          ></svg>
+        </button>
+
+        @if (isDepartmentOpen()) {
+        <div id="department-filter-options" class="mt-3">
+          <select
+            #departmentSelect
+            class="form-select"
+            [value]="selectedDepartment()"
+            (change)="changeDepartment(departmentSelect.value)"
+          >
+            <option value="all">All Departments</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Product">Product</option>
+            <option value="Human Resources">Human Resources</option>
+            <option value="Sales">Sales</option>
+            <option value="Data & Analytics">Data & Analytics</option>
+          </select>
+        </div>
+        }
+      </div>
+    </div>
+  </aside>
+
+  <div class="job-listings__directory">
     <div
       class="job-listings__controls d-flex flex-column flex-xl-row justify-content-between align-items-start align-items-xl-center gap-3"
     >
@@ -54,87 +101,6 @@
             <option [value]="option.value">{{ option.label }}</option>
             }
           </select>
-        </div>
-
-        <div class="job-listings__filters position-relative mb-2">
-          <button
-            type="button"
-            class="job-listings__filter-btn btn"
-            [attr.aria-expanded]="isFilterOpen()"
-            aria-controls="job-filter-panel"
-            (click)="openFilters()"
-          >
-            Filters
-          </button>
-
-          @if (isFilterOpen()) {
-          <div
-            id="job-filter-panel"
-            class="job-listings__filter-panel dropdown-menu show end-0 mt-2 p-3 shadow-sm"
-          >
-            <div class="job-listings__filter-group mb-3">
-              <label for="department-filter" class="form-label">
-                Department
-              </label>
-
-              <select
-                #departmentSelect
-                id="department-filter"
-                class="form-select form-select-sm"
-                [value]="draftDepartment()"
-                (change)="draftDepartment.set(departmentSelect.value)"
-              >
-                <option value="all">All departments</option>
-                <option value="Engineering">Engineering</option>
-                <option value="Design">Design</option>
-                <option value="Marketing">Marketing</option>
-                <option value="Product">Product</option>
-                <option value="Human Resources">Human Resources</option>
-                <option value="Sales">Sales</option>
-                <option value="Data & Analytics">Data & Analytics</option>
-              </select>
-            </div>
-
-            <div class="job-listings__filter-group mb-3">
-              <label for="work-model-filter" class="form-label">
-                Work Model
-              </label>
-
-              <select
-                #workModelSelect
-                id="work-model-filter"
-                class="form-select form-select-sm"
-                [value]="draftWorkModel()"
-                (change)="draftWorkModel.set(workModelSelect.value)"
-              >
-                <option value="all">All work models</option>
-                <option value="Remote">Remote</option>
-                <option value="Hybrid">Hybrid</option>
-                <option value="On-site">On-site</option>
-              </select>
-            </div>
-
-            <div
-              class="job-listings__filter-actions d-flex justify-content-between align-items-center gap-2"
-            >
-              <button
-                type="button"
-                class="btn btn-sm btn-outline-secondary"
-                (click)="clearFilters()"
-              >
-                Clear filters
-              </button>
-
-              <button
-                type="button"
-                class="job-listings__apply-btn btn btn-sm"
-                (click)="applyFilters()"
-              >
-                Apply Filters
-              </button>
-            </div>
-          </div>
-          }
         </div>
       </div>
     </div>
@@ -209,7 +175,6 @@
     <div
       class="job-listings__footer d-flex flex-wrap justify-content-between align-items-center gap-3 p-3"
     >
-      <!-- PAGINATION INFO -->
       <div class="job-listings__pagination-info">
         @if (filteredJobs().length > 0) {
         <span>

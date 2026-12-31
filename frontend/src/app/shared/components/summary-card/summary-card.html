@@ -1,0 +1,13 @@
+<div
+  class="summary-card card-hover h-100"
+  [class.summary-card--featured]="featured()"
+>
+  <div class="summary-card__icon">
+    <svg [lucideIcon]="icon()" aria-hidden="true"></svg>
+  </div>
+
+  <div class="summary-card__content">
+    <h3 class="summary-card__title">{{ title() }}</h3>
+    <span class="summary-card__count">{{ count() }}</span>
+  </div>
+</div>
