@@ -6,3 +6,327 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum MembershipRole {
+  ADMIN
+  RECRUITER
+  VIEWER
+
+  @@map("membership_role")
+}
+
+enum JobStatus {
+  ACTIVE
+  DRAFT
+  ON_HOLD
+  CLOSED
+
+  @@map("job_status")
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+
+  @@map("employment_type")
+}
+
+enum WorkModel {
+  REMOTE
+  HYBRID
+  ON_SITE
+
+  @@map("work_model")
+}
+
+enum ExperienceLevel {
+  ENTRY_LEVEL
+  MID_LEVEL
+  SENIOR_LEVEL
+  LEAD
+
+  @@map("experience_level")
+}
+
+enum ApplicationStage {
+  APPLIED
+  SCREENING
+  INTERVIEW
+  OFFER
+  HIRED
+  REJECTED
+
+  @@map("stage")
+}
+
+enum InterviewType {
+  HR
+  TECHNICAL
+  HIRING_MANAGER
+  FINAL
+
+  @@map("interview_type")
+}
+
+enum InterviewMode {
+  VIDEO
+  PHONE
+  IN_PERSON
+
+  @@map("interview_mode")
+}
+
+enum InterviewStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+
+  @@map("interview_status")
+}
+
+enum AiResultType {
+  RESUME_SUMMARY
+  SKILL_EXTRACTION
+  INTERVIEW_QUESTIONS
+  JOB_DESCRIPTION
+  INTERVIEW_NOTES_SUMMARY
+
+  @@map("ai_result_type")
+}
+
+model Organization {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(150)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  candidates  Candidate[]
+  memberships Membership[]
+
+  jobs      Job[]
+  aiResults AiResult[]
+
+  @@map("organizations")
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String   @db.VarChar(150)
+  email        String   @unique @db.VarChar(255)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  memberships Membership[]
+
+  @@map("users")
+}
+
+model Membership {
+  id             String         @id @default(uuid()) @db.Uuid
+  userId         String         @map("user_id") @db.Uuid
+  organizationId String         @map("organization_id") @db.Uuid
+  role           MembershipRole @map("role")
+
+  interviews     Interview[]
+  notes          Note[]
+  stageHistories StageHistory[]
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@index([organizationId])
+  @@map("memberships")
+}
+
+model Job {
+  id             String    @id @default(uuid()) @db.Uuid
+  organizationId String    @map("organization_id") @db.Uuid
+  title          String    @db.VarChar(150)
+  description    String    @db.Text
+  department     String    @db.VarChar(100)
+  status         JobStatus @default(DRAFT)
+  location       String    @db.VarChar(150)
+
+  employmentType  EmploymentType  @map("employment_type")
+  workModel       WorkModel       @map("work_model")
+  experienceLevel ExperienceLevel @map("experience_level")
+  requiredSkills  String[]        @default([]) @map("required_skills")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  applications Application[]
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@map("jobs")
+}
+
+model Candidate {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  name           String   @db.VarChar(150)
+  email          String   @db.VarChar(255)
+  phone          String?  @db.VarChar(20)
+  resumePath     String?  @map("resume_path") @db.Text
+  skills         String[] @default([])
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  applications Application[]
+  educations   CandidateEducation[]
+  experiences  CandidateExperience[]
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, email])
+  @@map("candidates")
+}
+
+model CandidateEducation {
+  id           String    @id @default(uuid()) @db.Uuid
+  candidateId  String    @map("candidate_id") @db.Uuid
+  school       String    @db.VarChar(150)
+  degree       String?   @db.VarChar(100)
+  fieldOfStudy String?   @map("field_of_study") @db.VarChar(150)
+  startDate    DateTime? @map("start_date") @db.Date
+  endDate      DateTime? @map("end_date") @db.Date
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([candidateId])
+  @@map("candidate_educations")
+}
+
+model CandidateExperience {
+  id          String    @id @default(uuid()) @db.Uuid
+  candidateId String    @map("candidate_id") @db.Uuid
+  companyName String    @map("company_name") @db.VarChar(150)
+  jobTitle    String    @map("job_title") @db.VarChar(150)
+  startDate   DateTime? @map("start_date") @db.Date
+  endDate     DateTime? @map("end_date") @db.Date
+  description String?   @db.Text
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([candidateId])
+  @@map("candidate_experiences")
+}
+
+model Application {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @map("organization_id") @db.Uuid
+  jobId          String @map("job_id") @db.Uuid
+  candidateId    String @map("candidate_id") @db.Uuid
+
+  stage ApplicationStage @default(APPLIED)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  job Job @relation(fields: [organizationId, jobId], references: [organizationId, id], onDelete: Restrict)
+
+  candidate Candidate @relation(fields: [organizationId, candidateId], references: [organizationId, id], onDelete: Restrict)
+
+  interviews     Interview[]
+  notes          Note[]
+  stageHistories StageHistory[]
+  aiResults      AiResult[]
+
+  @@unique([candidateId, jobId])
+  @@unique([organizationId, id])
+  @@index([organizationId, stage])
+  @@index([organizationId, jobId])
+  @@index([organizationId, candidateId])
+  @@map("applications")
+}
+
+model Interview {
+  id             String @id @default(uuid()) @db.Uuid
+  applicationId  String @map("application_id") @db.Uuid
+  interviewerId  String @map("interviewer_id") @db.Uuid
+  organizationId String @map("organization_id") @db.Uuid
+
+  scheduledAt     DateTime @map("scheduled_at") @db.Timestamptz(6)
+  durationMinutes Int      @map("duration_minutes")
+
+  type   InterviewType
+  mode   InterviewMode
+  status InterviewStatus @default(SCHEDULED)
+
+  meetingUrl String? @map("meeting_url") @db.Text
+  location   String? @db.VarChar(255)
+  notes      String? @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  application Application @relation(fields: [organizationId, applicationId], references: [organizationId, id], onDelete: Restrict)
+
+  interviewer Membership @relation(fields: [interviewerId, organizationId], references: [userId, organizationId], onDelete: Restrict)
+
+  @@index([organizationId, applicationId])
+  @@index([interviewerId, scheduledAt])
+  @@map("interviews")
+}
+
+model Note {
+  id             String @id @default(uuid()) @db.Uuid
+  applicationId  String @map("application_id") @db.Uuid
+  userId         String @map("user_id") @db.Uuid
+  organizationId String @map("organization_id") @db.Uuid
+
+  content   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  application Application @relation(fields: [organizationId, applicationId], references: [organizationId, id], onDelete: Restrict)
+
+  author Membership @relation(fields: [userId, organizationId], references: [userId, organizationId], onDelete: Restrict)
+
+  @@index([organizationId, applicationId])
+  @@map("notes")
+}
+
+model StageHistory {
+  id             String @id @default(uuid()) @db.Uuid
+  applicationId  String @map("application_id") @db.Uuid
+  organizationId String @map("organization_id") @db.Uuid
+  changedBy      String @map("changed_by") @db.Uuid
+
+  oldStage ApplicationStage @map("old_stage")
+  newStage ApplicationStage @map("new_stage")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  application Application @relation(fields: [organizationId, applicationId], references: [organizationId, id], onDelete: Restrict)
+
+  changedByMember Membership @relation(fields: [changedBy, organizationId], references: [userId, organizationId], onDelete: Restrict)
+
+  @@index([organizationId, applicationId, createdAt])
+  @@map("stage_histories")
+}
+
+model AiResult {
+  id             String  @id @default(uuid()) @db.Uuid
+  organizationId String  @map("organization_id") @db.Uuid
+  applicationId  String? @map("application_id") @db.Uuid
+
+  resultType AiResultType @map("result_type")
+
+  result    Json     @db.JsonB
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  application Application? @relation(fields: [organizationId, applicationId], references: [organizationId, id], onDelete: Restrict)
+
+  @@index([organizationId, createdAt])
+  @@map("ai_results")
+}
